@@ -69,21 +69,28 @@ Special range is a string in the following format :  `{lt|gt|eq|lte|gte}_X`:
 less than/greater than/equal to/less than or equal/greater than or equal to value X (positive int)
 
 #### EffectDuration:
+```ts
+{
+  duration: string, // see below
+  val: number // default 1
+}
+```
+
 string | effect
 ---|---
 `scene_end` | Persists throughout the scene (default)
-`turn_start_X` | At the start of your turn +X
-`turn_end_X` | At the end of your turn +X
-`round_start_X` | At the start of round +X 
-`round_end_X` | At the start of round +X
-`hit_X` | After the next X times you get hit
-`attack_X` | After the next X attacks made against you (inc'l misses)
-`damage_X` | After the next X times you take damage 
-`damage_pts_X` | After the next X points of damage you take
-`cause_hit_X` | After you hit an enemy X times
-`cause_attack_X` | After you attack enemies X times (inc'l misses)
-`cause_damage_X` | After you deal damage X times
-`cause_damage_pts_X` | After you cause X points of damage
+`turn_start` | At the start of your turn +X
+`turn_end` | At the end of your turn +X
+`round_start` | At the start of round +X 
+`round_end` | At the start of round +X
+`hit` | After the next X times you get hit
+`attack` | After the next X attacks made against you (inc'l misses)
+`damage` | After the next X times you take damage 
+`damage_pts` | After the next X points of damage you take
+`cause_hit` | After you hit an enemy X times
+`cause_attack` | After you attack enemies X times (inc'l misses)
+`cause_damage` | After you deal damage X times
+`cause_damage_pts` | After you cause X points of damage
 `use_X` | After you use the parent item X times
 
 any X can be a positive integer. Defaults to `1` (next turn/round/hit/etc)
