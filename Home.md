@@ -71,7 +71,6 @@ string | effect
   val: number // default 1
 }
 ```
-Special range is a string in the following format :  `{}_X`:
 less than/greater than/equal to/less than or equal/greater than or equal to value X (positive int)
 
 #### EffectDuration:
