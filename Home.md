@@ -65,7 +65,13 @@ string | effect
 `one` | one target in the attack
 
 #### Special Range
-Special range is a string in the following format :  `{lt|gt|eq|lte|gte}_X`:
+```ts
+{
+  comparator: 'lt' | 'gt' | 'eq' | 'lte' | 'gte', // see below
+  val: number // default 1
+}
+```
+Special range is a string in the following format :  `{}_X`:
 less than/greater than/equal to/less than or equal/greater than or equal to value X (positive int)
 
 #### EffectDuration:
