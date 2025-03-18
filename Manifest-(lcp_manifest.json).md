@@ -1,5 +1,3 @@
-# Manifest (lcp_manifest.json)
-
 Contains LCP metadata. This file is **required** for all LCPs.
 
 ```ts
