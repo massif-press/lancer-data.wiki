@@ -1,23 +1,60 @@
-Contains LCP metadata. This file is **required** for all LCPs.
+## Overview
+A file named `lcp_manifest.json` which contains LCP metadata. This file is **required** for all LCPs.
 
+## Definition
+`lcp_manifest.json`
 ```ts
 {
   "name": string,
   "author": string,
-  "description": string, // html enabled
-  "version": string, // semver string, see below
-  "image_url"?: "URL to a thumbnail image",
-  "website"?: "Website URL to my LCP's source"
-  "dependencies"?: LcpDependency[] // see below
+  "description": string,
+  "version": string,
+  "image_url"?: string,
+  "website"?: string,
+  "dependencies"?: LcpDependency[]
 }
 ```
 
-The `version` must be parseable under the [Semantic Versioning](https://semver.org/) guidelines, where versions take the form `X.Y.Z`. Typically this corresponds to `Major Version . Minor Version . Patch`, but in terms of interfacing with COMP/CON correctly these must all be numbers that *increment* in sequence. Breaking semver guidelines may result in failure to correctly manage LCP dependencies.
+## Required Fields
 
-#### LCP Dependencies
+### name
 
-LCPs can declare dependencies: other LCPs required for it to function. These dependencies are declared in the `dependencies` field of the LCP manifest, and are an array of `LcpDependency` objects:
+The name of the content pack.
 
+### author
+
+The author of the content pack.
+
+### description
+
+The description of the content pack and its contents. HTML syntax is allowed.
+
+### version
+
+The `version` string must be parseable under the [Semantic Versioning](https://semver.org/) guidelines, where versions take the form `X.Y.Z`. Typically this corresponds to:
+
+`Major Version . Minor Version . Patch`
+
+Breaking semver guidelines may result in failure to correctly manage LCP dependencies.
+
+## Optional Fields
+
+### image_url
+
+The url of an image associated with the LCP, typically the book cover or a similar design.
+
+### website
+
+The author's website or the URL of a website associated with the content pack. This field is **required** for submissions to the Community Content Directory and must be an [itch.io](https://itch.io) page.
+
+### dependencies
+
+LCPs can declare dependencies: other LCPs required for it to function. These dependencies are declared in the `dependencies` field of the LCP manifest, and are an array of [LcpDependency](#lcpdependency) objects.
+
+COMP/CON will automatically sort and load LCPs in order based on required dependencies, and will not load an LCP if it has an unsatisfied dependency. The user will be notified of any missing dependencies in the Content Pack Manager.
+
+#LcpDependency
+## Definition
 ```ts
 {
   "name": string, // name of the dependency
@@ -25,14 +62,19 @@ LCPs can declare dependencies: other LCPs required for it to function. These dep
   "link"?: string // link to the dependency's website
 }
 ```
+## Required Fields
+
+## name
 
 The `name` field must **exactly match** the `name` field of the dependency's manifest.
+
+### version
 
 The `version` field must be a [semver](https://semver.org/) version string, and must match the dependency's version. COMP/CON defaults to "this version or later", for example, if the user has already installed dependency version `2.0.0` and the dependency required is `1.0.1`, COMP/CON will accept it. COMP/CON will not accept a dependency of `0.5.0` or `1.0.0`. However, there are two special characters that can modify this behavior:
 
 - `*` will accept any version of the dependency, as long as the name matches.
 - `=X.X.X` will only accept the exact version of the dependency (X.X.X), and will not accept any other version. For example, if the version string is `=1.0.0`, COMP/CON will only accept version `1.0.0` of the dependency, not `1.0.1`, or `2.0.0`.
 
-The `link` field is optional, and if provided will be displayed in the Content Pack Manager to help users find and download the required content packs. While this is not a required field, it is strongly recommended.
+### link
 
-COMP/CON will automatically sort and load LCPs in order based on required dependencies, and will not load an LCP if it has an unsatisfied dependency. The user will be notified of any missing dependencies in the Content Pack Manager.
+The `link` field is optional, and if provided will be displayed in the Content Pack Manager to help users find and download the required content packs. While this is not a required field, it is strongly recommended.
