@@ -2,7 +2,7 @@
 
 [Changelog](https://github.com/massif-press/lancer-data/wiki/changelog)
 
-<details>
+<details open>
 <summary>Pilot Data</summary>
 
 - [Backgrounds (backgrounds.json)](https://github.com/massif-press/lancer-data/wiki/backgrounds)
@@ -13,7 +13,7 @@
 - [Talents (talents.json)](https://github.com/massif-press/lancer-data/wiki/talents)
 </details>
 
-<details>
+<details open>
 <summary>License Data</summary>
 
 - [Player Data Formats](https://github.com/massif-press/lancer-data/wiki/player-data-formats)
@@ -21,7 +21,7 @@
 - [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
 </details>
 
-<details>
+<details open>
 <summary>NPC Data</summary>
 
 - [NPC Data Formats](https://github.com/massif-press/lancer-data/wiki/npc-data-formats)
@@ -30,7 +30,7 @@
 - [Eidolons](https://github.com/massif-press/lancer-data/wiki/eidolons)
 </details>
 
-<details>
+<details open>
 <summary>Other</summary>
 
 - [Manifest (lcp_manifest.json)](https://github.com/massif-press/lancer-data/wiki/manifest)
