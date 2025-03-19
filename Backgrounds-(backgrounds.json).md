@@ -1,4 +1,4 @@
-# Backgrounds (backgrounds.json)
+Adds additional user-selectable PC Backgrounds. These must be stored under a file named `backgrounds.json` that contains a single array of background data objects:
 
 ```ts
 {
