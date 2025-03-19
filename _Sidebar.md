@@ -1,12 +1,13 @@
 [Home](https://github.com/massif-press/lancer-data/wiki)
+
 [Changelog](https://github.com/massif-press/lancer-data/wiki/changelog)
 
 <details>
 <summary>Pilot Data</summary>
 
 - [Backgrounds (backgrounds.json)](https://github.com/massif-press/lancer-data/wiki/backgrounds)
-- [Core Bonuses (core_bonuses.json)](https://github.com/massif-press/lancer-data/wiki/Core-Bonuses)
-- [Pilot Gear (pilot_gear.json)](https://github.com/massif-press/lancer-data/wiki/)
+- [Core Bonuses (core_bonuses.json)](https://github.com/massif-press/lancer-data/wiki/core-bonuses)
+- [Pilot Gear (pilot_gear.json)](https://github.com/massif-press/lancer-data/wiki/pilot-gear)
 - [Reserves (reserves.json)](https://github.com/massif-press/lancer-data/wiki/reserves)
 - [Skill Triggers (skills.json)](https://github.com/massif-press/lancer-data/wiki/skill-triggers)
 - [Talents (talents.json)](https://github.com/massif-press/lancer-data/wiki/talents)
