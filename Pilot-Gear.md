@@ -85,6 +85,7 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 ## Example
+from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-data/blob/master/lib/pilot_gear.json)
 ```json
   {
     "id": "pg_archaic_melee",
@@ -180,6 +181,7 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 ## Example
+from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-data/blob/master/lib/pilot_gear.json)
 ```json
   {
     "id": "pg_light_hardsuit",
@@ -281,6 +283,7 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 ## Example
+from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-data/blob/master/lib/pilot_gear.json)
 ```json
   {
     "id": "pg_thermite_charge",
