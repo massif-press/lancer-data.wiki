@@ -1,25 +1,29 @@
 ## Overview
-Adds additional Core Bonuses for PCs to select on level up. These must be stored under a file named core_bonuses.json that contains a single array of core bonus data objects.
+Adds additional Core Bonuses for PCs to select on level up. These must be stored under a file named `core_bonuses.json` that contains a single array of core bonus data objects.
 
 Many of Core Bonus effects are hardcoded, which is something to keep in mind when writing LCPs that contain CORE Bonuses with unique mechanics. If the fields above can't mechanically satisfy bonus requirements you should make this explicit in the `effect` and `mounted_effect` descriptions.
 
 ## Definition
+`core_bonuses.json`
 ```ts
-{
-  "id": string,
-  "name": string,
-  "source": string, // Manufacturer ID
-  "effect": string | EffectObject,
-  "description": string, // html allowed
-  "mounted_effect"?: string
-  "actions"?: IActionData[],
-  "bonuses"?: IBonusData[]
-  "synergies"?: ISynergyData[]
-  "deployables"?: IDeployableData[],
-  "counters"?: ICounterData[],
-  "integrated"?: string[]
-  "special_equipment"?: string[]
-}
+[
+  {
+    "id": string,
+    "name": string,
+    "source": string, // Manufacturer ID
+    "effect": string | EffectObject,
+    "description": string, // html allowed
+    "mounted_effect"?: string
+    "actions"?: IActionData[],
+    "bonuses"?: IBonusData[]
+    "synergies"?: ISynergyData[]
+    "deployables"?: IDeployableData[],
+    "counters"?: ICounterData[],
+    "integrated"?: string[]
+    "special_equipment"?: string[]
+  },
+  ...
+]
 ```
 ## Required Fields
 
