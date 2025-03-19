@@ -38,7 +38,7 @@
 - [Environments (environments.json)](https://github.com/massif-press/lancer-data/wiki/environments)
 - [Manufacturers (manufacturers.json)](https://github.com/massif-press/lancer-data/wiki/manufacturers)
 - [SITREPs (sitreps.json)](https://github.com/massif-press/lancer-data/wiki/sitreps)
-- [Statuses & Conditions (statuses.json)](https://github.com/massif-press/lancer-data/wiki/statuses)
+- [Statuses & Conditions (statuses.json)](https://github.com/massif-press/lancer-data/wiki/statuses-&-conditions)
 - [Tables (tables.json)](https://github.com/massif-press/lancer-data/wiki/tables)
 - [Tags (tags.json)](https://github.com/massif-press/lancer-data/wiki/tags)
 </details>
