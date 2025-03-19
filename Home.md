@@ -13,6 +13,7 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 - [Effect objects](#)
 - [Bonus Damage data](#)
 - [Additional Bonuses](#)
+- [Additional Table Data](#)
 - [Resistances](#)
 - [Saving Throw data](#)
 - [NPC spec](#)
