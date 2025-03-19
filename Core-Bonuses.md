@@ -45,7 +45,7 @@ This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/e
 
 ### description
 
-Flavor text for Compendium and expanded item cards.
+Flavor text for Compendium and expanded item cards.  HTML syntax is allowed.
 
 ## Optional Fields
 
