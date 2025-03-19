@@ -11,7 +11,7 @@ Many of Core Bonus effects are hardcoded, which is something to keep in mind whe
     "id": string,
     "name": string,
     "source": string,
-    "effect": string | EffectObject,
+    "effect": EffectObject | string,
     "description": string,
     "mounted_effect"?: string
     "actions"?: IActionData[],
@@ -41,7 +41,7 @@ The `source` field must match a Manufacturer ID
 
 ### effect
 
-This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/effect-object) or a HTML-capable string.
+This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/effect-object) or string (HTML syntax is allowed).
 
 ### description
 
@@ -82,6 +82,7 @@ See [ItemIntegratedData](https://github.com/massif-press/lancer-data/wiki/integr
 See [ItemSpecialEquipmentData](https://github.com/massif-press/lancer-data/wiki/specialequipment)
 
 ## Example
+from [lancer-data/lib/core_bonuses.json](https://github.com/massif-press/lancer-data/blob/master/lib/core_bonuses.json)
 ```json
   {
     "id": "cb_fomorian_frame",
