@@ -10,7 +10,8 @@ Adds additional user-selectable PC Backgrounds. These must be stored under a fil
     "name": string,
     "description": string, 
     "skills"?: string[]
-  }
+  },
+  ...
 ]
 ```
 
