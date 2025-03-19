@@ -27,7 +27,7 @@ The display name of the item
 
 ### description
 
-Flavor text for Compendium and expanded item cards.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ## Optional Fields
 
