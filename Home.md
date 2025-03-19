@@ -10,6 +10,7 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 
 - [License Collection format](#)
 - [`deprecated` flag](#deprecated)
+- [inline SVGs](#)
 - [Effect objects](#)
 - [Bonus Damage data](#)
 - [Additional Bonuses](#)
