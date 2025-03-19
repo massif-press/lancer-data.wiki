@@ -10,9 +10,9 @@ Many of Core Bonus effects are hardcoded, which is something to keep in mind whe
   {
     "id": string,
     "name": string,
-    "source": string, // Manufacturer ID
+    "source": string,
     "effect": string | EffectObject,
-    "description": string, // html allowed
+    "description": string,
     "mounted_effect"?: string
     "actions"?: IActionData[],
     "bonuses"?: IBonusData[]
@@ -29,7 +29,7 @@ Many of Core Bonus effects are hardcoded, which is something to keep in mind whe
 
 ### id
 
-Internal identifier. This must be globally unique. See [Item ID Guidelines([#](https://github.com/massif-press/lancer-data/wiki/item-ids)) for more information.
+Internal identifier. This must be globally unique. See [Item ID Guidelines](https://github.com/massif-press/lancer-data/wiki/item-ids) for more information.
 
 ### name
 
