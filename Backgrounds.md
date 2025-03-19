@@ -18,7 +18,7 @@ Adds additional user-selectable PC Backgrounds. These must be stored under a fil
 
 ### id
 
-Internal identifier. This must be globally unique. See [Item ID Guidelines([#](https://github.com/massif-press/lancer-data/wiki/item-ids)) for more information.
+Internal identifier. This must be globally unique. See [Item ID Guidelines](https://github.com/massif-press/lancer-data/wiki/item-ids) for more information.
 
 ### name
 
