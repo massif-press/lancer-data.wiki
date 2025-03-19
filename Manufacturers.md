@@ -21,10 +21,10 @@ See their respective item pages for further details.
     "name": string,
     "description": string,
     "quote": string,
-    "icon_svg": string,
-    "icon_url": string,
     "light": string,
-    "dark": string
+    "dark": string,
+    "icon_svg": string,
+    "icon_url": string
   },
   ...
 ]
@@ -47,6 +47,16 @@ Flavor text for the Compendium Manufacturer page.  HTML syntax is allowed.
 
 Additional flavor text for the Compendium Manufacturer page.  HTML syntax is allowed.
 
+### light
+
+A hex color code (#XXXXXX). The `light` color will be used for UI themes that use the 'light' base (such as GMS Default).
+
+### dark
+
+A hex color code (#XXXXXX). The `dark` color will be used for UI themes that use the 'dark' base (such as MSMC Solarized).
+
+## Optional Fields
+
 ### icon_svg
 
 Raw inline SVG for use as the manufacturer logo. SVG data will be [purified](https://github.com/cure53/DOMPurify).
@@ -56,14 +66,6 @@ Raw inline SVG for use as the manufacturer logo. SVG data will be [purified](htt
 If `icon_svg` is missing, COMP/CON will attempt to load SVG data at the icon url (also [purified](https://github.com/cure53/DOMPurify). This is to preserve backwards compatibility, `icon_svg` is **strongly preferred**.
 
 If `icon_svg` and `icon_url` are missing, COMP/CON will use a generic manufacturer logo.
-
-### light
-
-A hex color code (#XXXXXX). The `light` color will be used for UI themes that use the 'light' base (such as GMS Default).
-
-### dark
-
-A hex color code (#XXXXXX). The `dark` color will be used for UI themes that use the 'dark' base (such as MSMC Solarized).
 
 ## Example
 from [lancer-data/lib/manufacturers.json](https://github.com/massif-press/lancer-data/blob/master/lib/manufacturers.json)
