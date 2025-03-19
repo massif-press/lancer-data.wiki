@@ -1,14 +1,14 @@
-JSON data spec for Massif Press' Lancer TTRPG
+JSON data spec for [COMP/CON](https://compcon.app) v3 and later
 
-The `lancer-data` npm package is available at `@massif/lancer-data`.
+The `lancer-data` npm package is available at `@massif/lancer-data`
 
 # Overview
 
-This guide serves as documentation for authors of custom LANCER content who want to provide their players with associated COMP/CON content packages.
+This wiki serves as documentation for authors of custom LANCER content who want to provide their players with associated COMP/CON content packages.
 
 If you are interested in submitting your content package to be included in the directory within COMP/CON, please check the [LANCER Community Content Packs](#LANCER-Community-Content-Packs) section
 
-A working example of custom data can be found [here](https://github.com/massif-press/long-rim-data), in the Long Rim player data repository. Additionally, all item data for the Core book can be found within this repository.
+A working example of custom data can be found [in the Long Rim player data repository](https://github.com/massif-press/long-rim-data). Additionally, all item data for the Core book can be found within this repository.
 
 If you have any additional questions after reading this document, please contact me at @Beeftime#0558 in the `#comp-con-homebrew` channel on [the official LANCER Discord](https://discord.gg/Qu3C4te)
 
@@ -16,16 +16,21 @@ If you have any additional questions after reading this document, please contact
 
 COMP/CON comes with the Core book data already loaded, but other data (official and otherwise) must be loaded via a Lancer Content Package (.lcp) file, a renamed .zip archive.
 
-### LCP Structure
+# LCP Structure
 
-Your content package is contained in a single-level folder that, at minimum, contains an [lcp_manifest.json](#lcp_manifestjson) file that looks, at minimum, like this:
+## LCP Manifest (lcp_manifest.json)
 
-```json
+Your content package is contained in a single-level folder that, at minimum, contains an lcp_manifest.json file:
+
+```ts
 {
   "name": "My content package name",
   "author": "My name or organization",
   "description": "A short description of my LCP <i>HTML-enabled</i>",
   "version": "1.0"
+  "image_url"?: "URL to a thumbnail image",
+  "website"?: "Website URL to my LCP's source"
+  "dependencies"?: LcpDependency[] // see below
 }
 ```
 
@@ -39,36 +44,6 @@ my homebrew folder
 additional data will be included in the folder on the same level as the `info.json` file. _Content folders should not have any depth_.
 
 Optionally, you can include the following fields in your manifest:
-
-```json
-  "item_prefix": "example_prefix_",
-  "image_url": "URL to a thumbnail image",
-  "website": "Website URL to my LCP's source"
-  "dependencies": LcpDependency[] // see below
-```
-
-#### LCP Dependencies
-
-LCPs can declare dependencies: other LCPs required for it to function. These dependencies are declared in the `dependencies` field of the LCP manifest, and are an array of `LcpDependency` objects:
-
-```ts
-{
-  "name": string, // name of the dependency
-  "version": string, // version of the dependency
-  "link"?: string // link to the dependency's website
-}
-```
-
-The `name` field must **exactly match** the `name` field of the dependency's manifest.
-
-The `version` field must be a [semver](https://semver.org/) version string, and must match the dependency's version. COMP/CON defaults to "this version or later", for example, if the user has already installed dependency version `2.0.0` and the dependency required is `1.0.1`, COMP/CON will accept it. COMP/CON will not accept a dependency of `0.5.0` or `1.0.0`. However, there are two special characters that can modify this behavior:
-
-- `*` will accept any version of the dependency, as long as the name matches.
-- `=X.X.X` will only accept the exact version of the dependency (X.X.X), and will not accept any other version. For example, if the version string is `=1.0.0`, COMP/CON will only accept version `1.0.0` of the dependency, not `1.0.1`, or `2.0.0`.
-
-The `link` field is optional, and if provided will be displayed in the Content Pack Manager to help users find and download the required content packs. While this is not a required field, it's strongly recommended to include it.
-
-COMP/CON will automatically sort and load LCPs in order based on required dependencies, and will not load an LCP if it has an unsatisfied dependency. The user will be notified of any missing dependencies in the Content Pack Manager.
 
 ### Troubleshooting
 
