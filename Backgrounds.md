@@ -36,7 +36,7 @@ Flavor text for Compendium and expanded item cards.
 The `skills` field is an optional array of skill IDs from `skills.json`, used to present example skill triggers for a background. When creating a character, a user may choose to have C/C auto-populate the pilot with 1 point in each of the example skill triggers.
 
 # Example
-```ts
+```json
   {
     "id": "pbg_celebrity",
     "name": "Celebrity",
