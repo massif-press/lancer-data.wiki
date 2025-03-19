@@ -150,7 +150,7 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 
-# Pilot Gear
+# Pilot Equipment
 ## Definition
 `pilot_gear.json`
 ```ts
