@@ -31,5 +31,9 @@ Detail and rule text. HTML syntax is allowed.
 ## Example
 from [lancer-data/lib/environments.json](https://github.com/massif-press/lancer-data/blob/master/lib/environments.json)
 ```json
-
+  {
+    "id": "env_extremeheat",
+    "name": "Extreme Heat",
+    "description": "Society has retreated mostly underground to escape this world’s blistering atmosphere. All Heat inflicted (to the user or others) by systems or weapons is increased by +1."
+  },
 ```
