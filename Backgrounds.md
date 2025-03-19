@@ -36,6 +36,7 @@ Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 The `skills` field is an optional array of skill IDs from `skills.json`, used to present example skill triggers for a background. When creating a character, a user may choose to have C/C auto-populate the pilot with 1 point in each of the example skill triggers.
 
 # Example
+from [lancer-data/lib/backgrounds.json](https://github.com/massif-press/lancer-data/blob/master/lib/backgrounds.json)
 ```json
   {
     "id": "pbg_celebrity",
