@@ -70,6 +70,7 @@ See [ItemIntegratedData](https://github.com/massif-press/lancer-data/wiki/integr
 See [ItemSpecialEquipmentData](https://github.com/massif-press/lancer-data/wiki/specialequipment)
 
 ## Example
+from [lancer-data/lib/reserves.json](https://github.com/massif-press/lancer-data/blob/master/lib/reserves.json)
 ```json
   {
     "id": "reserve_knowledge",
