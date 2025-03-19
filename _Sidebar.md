@@ -1,0 +1,43 @@
+[Home](https://github.com/massif-press/lancer-data/wiki)
+[Changelog](https://github.com/massif-press/lancer-data/wiki/changelog)
+
+<details>
+<summary>Pilot Data</summary>
+
+- [Backgrounds (backgrounds.json)](https://github.com/massif-press/lancer-data/wiki/backgrounds)
+- [Core Bonuses (core_bonuses.json)](https://github.com/massif-press/lancer-data/wiki/Core-Bonuses)
+- [Pilot Gear (pilot_gear.json)](https://github.com/massif-press/lancer-data/wiki/)
+- [Reserves (reserves.json)](https://github.com/massif-press/lancer-data/wiki/reserves)
+- [Skill Triggers (skills.json)](https://github.com/massif-press/lancer-data/wiki/skill-triggers)
+- [Talents (talents.json)](https://github.com/massif-press/lancer-data/wiki/talents)
+</details>
+
+<details>
+<summary>License Data</summary>
+
+- [Player Data Formats](https://github.com/massif-press/lancer-data/wiki/player-data-formats)
+- [Frames](https://github.com/massif-press/lancer-data/wiki/frames)
+- [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
+</details>
+
+<details>
+<summary>NPC Data</summary>
+
+- [NPC Data Formats](https://github.com/massif-press/lancer-data/wiki/npc-data-formats)
+- [NPC Classes and Templates](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates)
+- [NPC Features](https://github.com/massif-press/lancer-data/wiki/npc-features)
+- [Eidolons](https://github.com/massif-press/lancer-data/wiki/eidolons)
+</details>
+
+<details>
+<summary>Other</summary>
+
+- [Manifest (lcp_manifest.json)](https://github.com/massif-press/lancer-data/wiki/manifest)
+- [Base Actions (actions.json)](https://github.com/massif-press/lancer-data/wiki/base-actions)
+- [Environments (environments.json)](https://github.com/massif-press/lancer-data/wiki/environments)
+- [Manufacturers (manufacturers.json)](https://github.com/massif-press/lancer-data/wiki/manufacturers)
+- [SITREPs (sitreps.json)](https://github.com/massif-press/lancer-data/wiki/sitreps)
+- [Statuses & Conditions (statuses.json)](https://github.com/massif-press/lancer-data/wiki/statuses)
+- [Tables (tables.json)](https://github.com/massif-press/lancer-data/wiki/tables)
+- [Tags (tags.json)](https://github.com/massif-press/lancer-data/wiki/tags)
+</details>
