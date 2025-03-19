@@ -123,6 +123,7 @@ See [ItemIntegratedData](https://github.com/massif-press/lancer-data/wiki/integr
 See [ItemSpecialEquipmentData](https://github.com/massif-press/lancer-data/wiki/specialequipment)
 
 ## Example
+from [lancer-data/lib/talents.json](https://github.com/massif-press/lancer-data/blob/master/lib/talents.json)
 ```json
   {
     "id": "t_ace",
