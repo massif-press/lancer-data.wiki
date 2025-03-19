@@ -1,6 +1,6 @@
 [Home](https://github.com/massif-press/lancer-data/wiki)
 
-[Changelog](https://github.com/massif-press/lancer-data/wiki/changelog)
+[Version History](https://github.com/massif-press/lancer-data/wiki/version-history)
 
 <details open>
 <summary>Pilot Data</summary>
