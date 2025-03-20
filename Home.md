@@ -9,7 +9,7 @@ The `lancer-data` npm package is available at `@massif/lancer-data`
 C/C v3 is backwards compatible with v2 data, however v3 expands several item types. The following additions have been made:
 
 - [License Collection format](https://github.com/massif-press/lancer-data/wiki/License-Collection-Format)
-- [`deprecated` flag](#deprecated)
+- [`deprecated` flag](#deprecated-items)
 - [inline SVGs](#)
 - [Effect objects](#)
 - [Bonus Damage data](#)
