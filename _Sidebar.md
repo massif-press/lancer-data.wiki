@@ -27,7 +27,6 @@
 <details open>
 <summary>NPC Data</summary>
 
-- [NPC Data Formats](https://github.com/massif-press/lancer-data/wiki/npc-data-formats)
 - [NPC Classes and Templates](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates)
 - [NPC Features](https://github.com/massif-press/lancer-data/wiki/npc-features)
 - [Eidolons](https://github.com/massif-press/lancer-data/wiki/eidolons)
