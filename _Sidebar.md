@@ -14,11 +14,14 @@
 </details>
 
 <details open>
-<summary>License Data</summary>
+<summary>Licensed Data</summary>
 
-- [Player Data Formats](https://github.com/massif-press/lancer-data/wiki/player-data-formats)
 - [Frames](https://github.com/massif-press/lancer-data/wiki/frames)
 - [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
+  - [Mech Weapons](https://github.com/massif-press/lancer-data/wiki/mech-equipment) 
+  - [Mech Systems](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
+  - [Mech Weapon Mods](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
+- [Integrated, Special and Exotic Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
 </details>
 
 <details open>
