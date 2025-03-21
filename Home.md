@@ -14,7 +14,7 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 - [Effect objects](https://github.com/massif-press/lancer-data/wiki/Effect-Objects)
 - [Bonus Damage data](https://github.com/massif-press/lancer-data/wiki/Effect-Objects#bonus-damage)
 - [Additional Bonuses](https://github.com/massif-press/lancer-data/wiki/Bonuses)
-- [Resistances]((https://github.com/massif-press/lancer-data/wiki/Resistances)
+- [Resistances](https://github.com/massif-press/lancer-data/wiki/Resistances)
 - [Saving Throw data](https://github.com/massif-press/lancer-data/wiki/Effect-Objects#bonus-damage)
 - [NPC spec](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates)
 - [Eidolons](https://github.com/massif-press/lancer-data/wiki/eidolons)
