@@ -10,16 +10,14 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 
 - [License Collection format](https://github.com/massif-press/lancer-data/wiki/License-Collection-Format)
 - [`deprecated` flag](#deprecated-items)
-- [inline SVGs](#)
-- [Effect objects](#)
-- [Bonus Damage data](#)
-- [Additional Bonuses](#)
-- [Additional Table Data](#)
-- [Resistances](#)
-- [Saving Throw data](#)
-- [NPC spec](#)
-- [NPC Collection Format](#)
-- [Eidolons](#)
+- [inline SVGs](https://github.com/massif-press/lancer-data/wiki/Inline-SVGs)
+- [Effect objects](https://github.com/massif-press/lancer-data/wiki/Effect-Objects)
+- [Bonus Damage data](https://github.com/massif-press/lancer-data/wiki/Effect-Objects#bonus-damage)
+- [Additional Bonuses](https://github.com/massif-press/lancer-data/wiki/Bonuses)
+- [Resistances]((https://github.com/massif-press/lancer-data/wiki/Resistances)
+- [Saving Throw data](https://github.com/massif-press/lancer-data/wiki/Effect-Objects#bonus-damage)
+- [NPC spec](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates)
+- [Eidolons](https://github.com/massif-press/lancer-data/wiki/eidolons)
 
 # Overview
 
