@@ -41,7 +41,7 @@ When an item with a bonus damage effect is used or activated, the bonus damage i
   "immediate"?: boolean,
   "crit"?: boolean,
   "ap"?: boolean,
-  "target"?: Target, // enum, see below
+  "target"?: string,
   "allowed_types"?: WeaponType[],
   "allowed_sizes"?: WeaponSize[],
   "duration"?: EffectDuration
