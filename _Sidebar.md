@@ -18,9 +18,9 @@
 
 - [Frames (frames.json)](https://github.com/massif-press/lancer-data/wiki/frames)
 - [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
-  - [Mech Weapons (weapons.json)](https://github.com/massif-press/lancer-data/wiki/mech-weapons) 
-  - [Mech Systems (systems.json)](https://github.com/massif-press/lancer-data/wiki/mech-systems)
-  - [Mech Weapon Mods (mods.json)](https://github.com/massif-press/lancer-data/wiki/mech-weapon-mods)
+  - [Mech Weapons (weapons.json)](https://github.com/massif-press/lancer-data/wiki/weapons)
+  - [Mech Systems (systems.json)](https://github.com/massif-press/lancer-data/wiki/systems)
+  - [Mech Weapon Mods (mods.json)](https://github.com/massif-press/lancer-data/wiki/weapon-mods)
 - [Integrated, Special and Exotic Equipment](https://github.com/massif-press/lancer-data/wiki/special-equipment)
 </details>
 
