@@ -10,12 +10,12 @@ If only a string is provided, COMP/CON will generate an empty `effect` object wi
 
 ```ts
 effect: {
-	"description": string,
-	"bonus_damage"?: IBonusDamageData,
+  "description": string,
+  "bonus_damage"?: IBonusDamageData,
   "resistance"?: IResistanceData,
-	"effect_bonus"?: IBonusData,
+  "effect_bonus"?: IBonusData,
   "apply_bonus"?: IBonusData,
-	"save"?: ISaveRollData,
+  "save"?: ISaveRollData,
 }
 ```
 
