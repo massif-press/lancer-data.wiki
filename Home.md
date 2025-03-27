@@ -21,7 +21,7 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 
 # Overview
 
-This wiki serves as documentation for authors of custom Lancer Content Packages (LCPs) for use with [COMP/CON](https://compcon.app). 
+This wiki serves as documentation for authors of custom Lancer Content Packages (LCPs) for use with [COMP/CON](https://compcon.app).
 
 If you are interested in submitting your content package to be included in the community content directory in COMP/CON, please check the [LANCER Community Content Packs](#LANCER-Community-Content-Packs) section
 
@@ -35,7 +35,7 @@ COMP/CON comes with the Core Book data already loaded, but other data (official 
 
 # LCP Structure
 
-An LCP must be a single-level archive. All subdirectories will be ignored. It must contain, at a minimum, a valid [lcp.manifest.json](#) file.
+An LCP must be a single-level archive. All subdirectories will be ignored. It must contain, at a minimum, a valid [lcp.manifest.json](https://github.com/massif-press/lancer-data/wiki/manifest) file.
 
 A working, but content-less, LCP structure would look like this:
 
@@ -84,6 +84,7 @@ COMP/CON, whenever it can, references item data by ID. This means two very impor
 2. If you change and item ID, user data that references that item will break (in one form or another). To the extent possible, ensure that item IDs stay the same through future versions of your LCP
 
 ### Deprecated Items
+
 Occasionally the contents of an LCP may change such that an item needs to be removed from future LCP versions. However, removing its associated LCP data will break all user data that contains the removed item, and prevent non-instanced versions from being loaded in COMP/CON. For these cases, LCP authors should mark the removed item with the `deprecated` flag.
 
 `deprecated` can be set on any LCP content item and will replace the in-app item UI with a notification that this item should be removed or replaced with a different item.
@@ -108,11 +109,10 @@ Additionally, I am available for commissioned work to develop COMP/CON features 
 
 # Troubleshooting
 
-If an LCP does not load, first check that the .zip archive does not contain subfolders, as no content will be read beyond the archive root. This can occur when zipping a folder from most OS quick actions. 
+If an LCP does not load, first check that the .zip archive does not contain subfolders, as no content will be read beyond the archive root. This can occur when zipping a folder from most OS quick actions.
 
-Beyond that, most of the time, issues related to LCPs come from malformed LCP data or missing IDs. 
+Beyond that, most of the time, issues related to LCPs come from malformed LCP data or missing IDs.
 
 Many of these issue can be found and remedied by using the [COMP/CON VSCode extension](https://marketplace.visualstudio.com/items?itemName=compcon.comp-con-content-tools)
 
 Further questions can be answered in the #comp-con-homebrew channel in the LANCER Discord.
-
