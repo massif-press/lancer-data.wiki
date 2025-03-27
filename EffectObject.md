@@ -35,16 +35,16 @@ When an item with a bonus damage effect is used or activated, the bonus damage i
 
 ```ts
 {
-		"damage"?: IDamageData,
-		"override"?: boolean,
-		"frequency"?: string,
-    "immediate"?: boolean,
-    "crit"?: boolean,
-    "ap"?: boolean,
-		"target"?: Target, // enum, see below
-		"allowed_types"?: WeaponType[],
-		"allowed_sizes"?: WeaponSize[],
-		"duration"?: EffectDuration
+  "damage"?: IDamageData,
+  "override"?: boolean,
+  "frequency"?: string,
+  "immediate"?: boolean,
+  "crit"?: boolean,
+  "ap"?: boolean,
+  "target"?: Target, // enum, see below
+  "allowed_types"?: WeaponType[],
+  "allowed_sizes"?: WeaponSize[],
+  "duration"?: EffectDuration
 },
 ```
 
@@ -172,14 +172,14 @@ Defines parameters for the save roll required by targets of the item or action's
 
 ```ts
 {
-    "description"?: string,
-		"hase"?: string,
-    "accuracy"?: number,
-    "flat"?: number,
-		"damage"?: IDamageData,
-		"half"?: boolean,
-		"bonuses"?: IBonusData[],
-	}
+  "description"?: string,
+  "hase"?: string,
+  "accuracy"?: number,
+  "flat"?: number,
+  "damage"?: IDamageData,
+  "half"?: boolean,
+  "bonuses"?: IBonusData[],
+}
 ```
 
 ### description
