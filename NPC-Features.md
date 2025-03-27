@@ -3,15 +3,17 @@
 NPC Features are broken into [Reactions](#reaction), [Weapons](#weapon), [Systems](#system), [Tech](#tech), and [Traits](#trait). They can either be included in a library file called `npc_features` structured like so:
 
 `npc_features.json`
+
 ```js
 [
   // array of NPC feature data objects
-]
+];
 ```
 
 or in collection style, which must be included alongside an NPC Class or Template. For more information, see [NPC Classes and Templates](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates)
 
 # NPC Traits
+
 ## Definition
 
 ```js
@@ -22,7 +24,7 @@ or in collection style, which must be included alongside an NPC Class or Templat
   base?: boolean;
   deprecated?: boolean;
   effect?: string;
-  hide_active?: boolean; 	  
+  hide_active?: boolean;
   build_feature?: boolean;
   mod?: IFeatureModData;
   tags?: ITagData[];
@@ -52,9 +54,10 @@ Sets which type of feature this item is and what additional fields it will have 
 Case-sensitive, defaults to 'trait'
 
 ## Optional Fields
+
 ### base
 
-if `base` is marked as `true` this feature is regarded as a *Base Feature*, which means that it will be automatically assigned to an NPC as a function of their class or template selection. This field defaults to `false`, an *Optional Feature*.
+if `base` is marked as `true` this feature is regarded as a _Base Feature_, which means that it will be automatically assigned to an NPC as a function of their class or template selection. This field defaults to `false`, an _Optional Feature_.
 
 ### deprecated
 
@@ -77,6 +80,7 @@ These features have no effect in an encounter and are only related to the constr
 `mod` is a new COMP/CON feature in v3, where NPC Features that modify another feature (eg. the Aegis' Adaptive Shielding) are collected in the UI. If a Feature modifies another Feature, it takes a `mod` property of the following structure:
 
 #### IFeatureModData
+
 ```js
 {
   target: string;
@@ -86,6 +90,7 @@ These features have no effect in an encounter and are only related to the constr
   add_deployables?: IDeployableData[];
 }
 ```
+
 Where `target` is the item `id`, and the remaining properties are added to the original Feature's effect, bonus array, tag array, and deployable array respectively.
 
 ### tags
@@ -97,6 +102,7 @@ See [Tags](https://github.com/massif-press/lancer-data/wiki/tags)
 See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondata)
 
 NPCs will not use the following properties:
+
 ```js
 // unused properties
 cost: number
@@ -108,7 +114,7 @@ log: string[]
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/ibonusdata)
+See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
@@ -119,6 +125,7 @@ See [ItemSynergyData](https://github.com/massif-press/lancer-data/wiki/isynergyd
 See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideployabledata)
 
 NPCs will not use the following properties:
+
 ```js
   "deactivation"?: ActivationType,
   "recall"?: ActivationType,
@@ -139,7 +146,6 @@ Systems are structurally identical to [Traits](#traits) but are set and organize
 # Reaction
 
 NPC Reaction Features have the `type` of `"reaction"` (case-sensitive) and all of the fields of [Traits](#traits), and also take the following additional fields:
-
 
 ```js
 {
@@ -200,12 +206,15 @@ NPC Weapon Features have the `type` of `"weapon"` (case-sensitive) and all of th
 `weapon_type` is a string of the format `{Size} {Type}`, following PC conventions (eg. "Superheavy Rifle", "Main Launcher", "Auxiliary Melee", etc.). Currently this is only used for UI furnishing but should maintain the conventions in case they are used for mechanical selection in the future (eg. Feature bonuses that operate over weapon sizes)
 
 ### damage
+
 #### INpcDamageData
 
 NPC Damage follows the PC IDamageData structure with the exception that the `damage` property **must** be an array of three integers (eg. [2,2,4]). Unlike PC damage data, `damage` **cannot** contain dice strings.
 
 ### range
+
 #### IRangeData
+
 `IRangeData` takes a `type` of `Threat | Range | Burst | Blast | Cone | Line` and a "val" of an integer or dice string (`XdN + Y`)
 
 ### attacks

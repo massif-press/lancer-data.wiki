@@ -1,9 +1,11 @@
 ## Overview
+
 Adds additional Reserve selections in the Compendium (under "Reserves") and in the "Reserves and Bonuses" selector on the Pilot Narrative Profile. These must be stored under a file named `reserves.json` that contains a single array of reserve data objects.
 
 A character with a reserve will always have its associated action/bonus/synergy/deployable/counter available until the player manually disables (marks "Used") or deletes the reserve item. If the reserve is marked with `consumable`, the reserve will be automatically disabled when any of the associated actions or deployables are used in the Active Mode.
 
 ## Definition
+
 ```ts
 [
   {
@@ -11,8 +13,8 @@ A character with a reserve will always have its associated action/bonus/synergy/
     "name": string,
     "type": "Mech" | "Tactical" | "Resource" | "Bonus",
     "label"?: string,
-    "description"?: string, 
-    "consumable"?: boolean 
+    "description"?: string,
+    "consumable"?: boolean
     "actions"?: IActionData[],
     "bonuses"?: IBonusData[]
     "synergies"?: ISynergyData[]
@@ -33,7 +35,7 @@ Internal identifier. This must be globally unique. See [Item ID Guidelines](http
 
 ### type
 
-Dictates an item's tab group in the UI. No mechanical effect. Must be a string of  `Mech`, `Tactical`, `Resource`, or `Bonus`
+Dictates an item's tab group in the UI. No mechanical effect. Must be a string of `Mech`, `Tactical`, `Resource`, or `Bonus`
 
 ## Optional Fields
 
@@ -47,7 +49,7 @@ See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondat
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/ibonusdata)
+See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
@@ -70,7 +72,9 @@ See [ItemIntegratedData](https://github.com/massif-press/lancer-data/wiki/integr
 See [ItemSpecialEquipmentData](https://github.com/massif-press/lancer-data/wiki/specialequipment)
 
 ## Example
+
 from [lancer-data/lib/reserves.json](https://github.com/massif-press/lancer-data/blob/master/lib/reserves.json)
+
 ```json
   {
     "id": "reserve_knowledge",

@@ -1,37 +1,76 @@
-# Mods (mods.json)
+## Overview
 
-Weapon mods are handled separately in C/C than in Lancer (where they're just tagged Systems), and have a set of mod-specific fields that modify where and how they are applied.
+Weapon mods in COMP/CON are Systems with an additional set of mod-specific fields that modify where and how they are applied.
+
+Mods inherit all of the required and optional [System](https://github.com/massif-press/lancer-data/wiki/systems) fields
+
+## Definition
+
+`mods.json`
 
 ```ts
 {
-  "id": string,
-  "name": string,
-  "source": string, // Manufacturer ID
-  "license": string, // Frame Name
-  "license_id": string, // reference to the Frame id of the associated license
-  "license_level": number, // set to 0 to be available to all Pilots
-  "sp"?: number,
-  "description"?: string, // v-html
-  "effect"?: string, // v-html
-  "tags"?: ITagData[], // tags related to the mod itself
-  "allowed_types"?: WeaponType[], // weapon types the mod CAN be applied to
+  ..., // system fields
+  "allowed_types"?: WeaponType[],
   "allowed_sizes"?: WeaponSize[], // weapon sizes the mod CAN be applied to
   "restricted_types"?: WeaponType[], // weapon types the mod CAN NOT be applied to
   "restricted_sizes"?: WeaponSize[], // weapon sizes the mod CAN NOT be applied to
   "added_tags"?: ITagData[] // tags propagated to the weapon the mod is installed on
   "added_damage"?: IDamageData[] // damage added to the weapon the mod is installed on, see note
   "added_range"?: IRangeData[] // damage added to the weapon the mod is installed on, see note
-  "actions"?: IActionData[],
-  "bonuses"?: IBonusData[], // these bonuses are applied to the pilot, not parent weapon
-  "synergies"?: ISynergyData[],
-  "deployables"?: IDeployableData[],
-  "counters"?: ICounterData[],
-  "integrated"?: string[]
-  "special_equipment"?: string[]
 }
 ```
 
-For `added_damage` and `added_range`, Damage and Range types that are found on the base weapon will be summed (eg 1d6 and 2d6 kinetic damage will sum to 3d6 kinetic), and new types will be appended (eg 1d6 explosive and 2d6 kinetic damage will result in "1d6 Explosive Damage, 2d6 Kinetic Damage")
+## Optional Fields
 
-Any combination of allowed/restricted values can be used to narrow a mod's application range. Omitting an "allowed" will allow everything in that field (as if every type/size were added to the array). Eg. a mod with no `allowed_types` or `allowed_sizes` will be allowed on any weapon.
-In any case, `restricted` values take precedence over `allowed` values. A mod that both allows and restricts Superheavy Weapons will ultimately restrict installation on Superheavies.
+### allowed_types
+
+Weapon types the mod **can** be applied to. Overrides `restricted_types`. If this field is omitted, the mod will be allowed on all weapon types. This field is an array of `WeaponType` values, one of `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`
+
+### allowed_sizes
+
+Weapon sizes (mount requirement) the mod **can** be applied to. Overrides `restricted_sizes`. If this field is omitted, the mod will be allowed on all weapon sizes. This field is an array of `WeaponSize` values, one of `"Main" | "Heavy" | "Aux" | "Superheavy"`
+
+### restricted_types
+
+Weapon types the mod **cannot** be applied to. If this field is omitted, the mod will be allowed on all weapon types. This field is an array of `WeaponType` values, one of `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`
+
+### restricted_sizes
+
+Weapon sizes (mount requirement) the mod **cannot** be applied to. If this field is omitted, the mod will be allowed on all weapon sizes. This field is an array of `WeaponSize` values, one of `"Main" | "Heavy" | "Aux" | "Superheavy"`
+
+### added_tags
+
+An array of tags that will be added to the weapon the mod is installed on. This field is an array of `ITagData` objects, which are defined in [Tags](https://github.com/massif-press/lancer-data/wiki/tags). These tags will be removed if the mod is removed or destroyed.
+
+### added_damage
+
+An array of `IDamageData` objects, which are defined in [Damage](https://github.com/massif-press/lancer-data/wiki/damage). These will be added to the weapon the mod is installed on. This Damage will be removed if the mod is removed or destroyed.
+
+If the same damage type is found on the base weapon, `added_damage` dice will be added to parent damage. For example
+
+Parent Weapon: `2d6 Kinetic Damage`
+Mod Added Damage: `1d6 Kinetic Damage`
+Result: `3d6 Kinetic Damage`
+
+If the same damage type is not found on the base weapon, `added_damage` will be appended to the parent damage. For example:
+
+Parent Weapon: `2d6 Kinetic Damage`
+Mod Added Damage: `1d6 Explosive Damage`
+Result: `2d6 Kinetic Damage, 1d6 Explosive Damage`
+
+### added_range
+
+An array of `IRangeData` objects, which are defined in [Range](https://github.com/massif-press/lancer-data/wiki/range). These will be added to the weapon the mod is installed on. This Range will be removed if the mod is removed or destroyed.
+
+Similarly to `added_damage`, if the same range type is found on the base weapon, `added_range` will be added to parent range, and if not, appended to the parent range. For example:
+
+Parent Weapon: `Range 5`
+Mod Added Range: `Range 2`
+Result: `Range 7`
+
+or
+
+Parent Weapon: `Range 5`
+Mod Added Range: `Threat 2`
+Result: `Range 5, Threat 2`

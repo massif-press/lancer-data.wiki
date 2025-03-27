@@ -1,10 +1,13 @@
 ## Overview
+
 Adds additional Pilot Talents for PCs to select on level up. These must be stored under a file named `talents.json` that contains a single array of talent data objects.
 
 The talent object collects the general detail about a Pilot Talent and serves as a container for `IRankData`, which contains the Talent mechanics. Currently, only Talents with three (and exactly three) ranks are supported.
 
 ## Definition
+
 `talents.json`
+
 ```ts
 [
   {
@@ -32,7 +35,7 @@ The display name of the item
 
 ### description
 
-Flavor text for Compendium and expanded item cards.  HTML syntax is allowed.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ### ranks
 
@@ -59,6 +62,7 @@ A short description of the talent for use in condensed UI elements. The shorter 
 IRankData contains the synergies, actions, and talent items granted through ranks in the talent.
 
 ## Definition
+
 ```ts
 {
   "name": string,
@@ -82,7 +86,7 @@ The display name of the item
 
 ### description
 
-Flavor text for Compendium and expanded item cards.  HTML syntax is allowed.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ## Optional Fields
 
@@ -100,7 +104,7 @@ See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondat
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/ibonusdata)
+See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
@@ -123,7 +127,9 @@ See [ItemIntegratedData](https://github.com/massif-press/lancer-data/wiki/integr
 See [ItemSpecialEquipmentData](https://github.com/massif-press/lancer-data/wiki/specialequipment)
 
 ## Example
+
 from [lancer-data/lib/talents.json](https://github.com/massif-press/lancer-data/blob/master/lib/talents.json)
+
 ```json
   {
     "id": "t_ace",

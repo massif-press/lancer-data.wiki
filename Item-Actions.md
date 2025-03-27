@@ -1,6 +1,6 @@
 # Item Actions
 
-**NB:** Base and Downtime actions are supplied through `actions.json`, and can be expanded in LCP content as shown in the Actions section above.
+Base and Downtime actions are supplied through `actions.json`, and can be expanded in LCP content as shown in the Actions section above.
 
 Actions encompass any distinct move a player can make -- mostly this will be system activations, and also Reactions and Protocols granted from Systems, Traits, Talents, etc. This also includes Invasion options. These add to or modify player actions in the Active Mode, and also furnish various UI elements. Items that can take an `actions` field include: `CORE Bonuses`, `Frame Traits`, `CORE Powers`, `Talent Ranks`, `Weapons`, and `Systems`:
 
@@ -90,17 +90,32 @@ Reactions take an additional set of mandatory fields: `frequency` (how often the
 }
 ```
 
-#### Frequency
+## ActivationType
+
+| String       | Description                                    |
+| ------------ | ---------------------------------------------- |
+| `Free`       | Free Action                                    |
+| `Protocol`   | Protocol                                       |
+| `Quick`      | Quick Action                                   |
+| `Full`       | Full Action                                    |
+| `Invade`     | Invasion Option                                |
+| `Full Tech`  | Full Tech Action                               |
+| `Quick Tech` | Quick Tech Action                              |
+| `Reaction`   | Reaction                                       |
+| `Other`      | Other/Unsorted Action (Counted as Free Action) |
+
+## Frequency
 
 The `frequency` field is not an enum but does evaluate some magic strings for Active Mode. They are as follows:
-|||
----|---
-`Unlimited`|Never prohibit this Action from being used as a Reaction
-`X/round`|Action may only be used once per Player turn as a Reaction
-`X/scene`|Action may only be used once per Active Mode Encounter (ie, a 'Start Combat' click) as a Reaction
-`X/encounter`|Same behavior as `X/scene`
-`X/mission`|Action may only be used once per Active Mode Mission (ie. between a 'Start Mission' and 'End Mission' click) as a Reaction
 
-Where X is a positive integer.
+| template string | definition                                                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Unlimited`     | Never prohibit this Action from being used as a Reaction                                                                   |
+| `X/round`       | Action may only be used once per Player turn as a Reaction                                                                 |
+| `X/scene`       | Action may only be used once per Active Mode Encounter (ie, a 'Start Combat' click) as a Reaction                          |
+| `X/encounter`   | Same behavior as `X/scene`                                                                                                 |
+| `X/mission`     | Action may only be used once per Active Mode Mission (ie. between a 'Start Mission' and 'End Mission' click) as a Reaction |
+
+X must be a positive integer.
 
 anything else will appear in the UI on the "Frequency" line but will be treated as if it were `Unlimited`

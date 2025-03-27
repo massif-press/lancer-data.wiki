@@ -1,9 +1,8 @@
+## Overview
 
-# Counters (ICounterData)
+Counters are tick/clock/track managers that populate UI in Active Mode. Users can create, edit, and delete custom counters, but adding one to an item will generate an automatic, permanent counter that will always be available if the prerequisites are met (item is equipped, talent is unlocked, etc.)
 
-Counters are tick/clock/track managers available on the Pilot Active mode under the COUNTERS heading. Pilots can create, edit, and delete custom counters, but adding one to an item will generate an automatic, permanent counter that will always be available if the prerequisites are met (item is equipped, talent is unlocked, etc.)
-
-Counter value **will** persist in Pilot Save Data, so giving these counters a unique ID is necessary.
+## Definition
 
 ```ts
 {
@@ -15,4 +14,26 @@ Counter value **will** persist in Pilot Save Data, so giving these counters a un
 }
 ```
 
-All numbers must be integers. If you do not provide a `default_value`, the counter will start at `0`. If you do not provide a `min` or a `max` they will be set to `-MAX_INT` and `MAX_INT`, respectively
+## Required Fields
+
+### id
+
+Counter value **will** persist in save data, so giving these counters a unique ID is necessary. See [Item ID Guidelines](https://github.com/massif-press/lancer-data/wiki/item-ids) for more information.
+
+### name
+
+Display name for this counter
+
+## Optional Fields
+
+### default_value
+
+Starting value. Defaults to 0.
+
+### min
+
+Minimum user selectable value. Defaults to `-MAX_INT`
+
+### max
+
+Maximum user selectable value. Defaults to `MAX_INT`

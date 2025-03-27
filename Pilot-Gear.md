@@ -7,8 +7,11 @@ Adds additional gear items for Pilots. Pilot Gear/Equipment is collected in one 
 - [Pilot Equipment](#pilot-equipment)
 
 # Pilot Weapons
+
 ## Definition
+
 `pilot_gear.json`
+
 ```ts
 [
   {
@@ -21,7 +24,7 @@ Adds additional gear items for Pilots. Pilot Gear/Equipment is collected in one 
     "damage"?: IDamageData[],
     "tags"?: ITagData[],
     "actions"?: IActionData[],
-    "bonuses"?: IBonusData[], 
+    "bonuses"?: IBonusData[],
     "synergies"?: ISynergyData[],
     "deployables"?: IDeployableData[],
     "counters"?: ICounterData[]
@@ -48,16 +51,18 @@ This must be the string `Weapon`, case-sensitive.
 
 ### description
 
-Flavor text for Compendium and expanded item cards.  HTML syntax is allowed.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ### effect
 
 This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/effect-object) or string (HTML allowed).
 
 ### range
+
 See [Range](https://github.com/massif-press/lancer-data/wiki/range)
 
 ### damage
+
 See [Damage](https://github.com/massif-press/lancer-data/wiki/damage)
 
 ### tags
@@ -70,7 +75,7 @@ See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondat
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/ibonusdata)
+See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
@@ -85,7 +90,9 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 ## Example
+
 from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-data/blob/master/lib/pilot_gear.json)
+
 ```json
   {
     "id": "pg_archaic_melee",
@@ -116,18 +123,21 @@ from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-da
 ```
 
 # Pilot Armor
+
 ## Definition
+
 `pilot_gear.json`
+
 ```ts
 [
   {
     "id": string,
-    "name": string, 
+    "name": string,
     "type": "Armor",
     "description"?: string,
     "tags"?: ITagData[],
     "actions"?: IActionData[],
-    "bonuses"?: IBonusData[], 
+    "bonuses"?: IBonusData[],
     "synergies"?: ISynergyData[],
     "deployables"?: IDeployableData[],
     "counters"?: ICounterData[]
@@ -154,7 +164,7 @@ This must be the string `Armor`, case-sensitive.
 
 ### description
 
-Flavor text for Compendium and expanded item cards.  HTML syntax is allowed.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ### tags
 
@@ -166,7 +176,7 @@ See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondat
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/ibonusdata)
+See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
@@ -181,7 +191,9 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 ## Example
+
 from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-data/blob/master/lib/pilot_gear.json)
+
 ```json
   {
     "id": "pg_light_hardsuit",
@@ -218,18 +230,21 @@ from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-da
 ```
 
 # Pilot Equipment
+
 ## Definition
+
 `pilot_gear.json`
+
 ```ts
 [
   {
     "id": string,
-    "name": string, 
+    "name": string,
     "type": "Gear",
     "description"?: string,
     "tags"?: ITagData[],
     "actions"?: IActionData[],
-    "bonuses"?: IBonusData[], 
+    "bonuses"?: IBonusData[],
     "synergies"?: ISynergyData[],
     "deployables"?: IDeployableData[],
     "counters"?: ICounterData[]
@@ -256,7 +271,7 @@ This must be the string `Gear`, case-sensitive.
 
 ### description
 
-Flavor text for Compendium and expanded item cards.  HTML syntax is allowed.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ### tags
 
@@ -268,7 +283,7 @@ See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondat
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/ibonusdata)
+See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
@@ -283,7 +298,9 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
 
 ## Example
+
 from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-data/blob/master/lib/pilot_gear.json)
+
 ```json
   {
     "id": "pg_thermite_charge",
@@ -317,4 +334,3 @@ from [lancer-data/lib/pilot_gear.json](https://github.com/massif-press/lancer-da
     ]
   },
 ```
-
