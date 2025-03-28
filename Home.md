@@ -10,7 +10,7 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 
 - [License Collection format](https://github.com/massif-press/lancer-data/wiki/License-Collection-Format)
 - [`deprecated` flag](#deprecated-items)
-- [inline SVGs](https://github.com/massif-press/lancer-data/wiki/Inline-SVGs)
+- inline SVGs for [Manufacturer icons](https://github.com/massif-press/lancer-data/wiki/manufacturers#icon_svg), [Talent icons](https://github.com/massif-press/lancer-data/wiki/talents#icon_svg), and [Status icons](https://github.com/massif-press/lancer-data/wiki/statuses-&-conditions#icon_svg), 
 - [Effect objects](https://github.com/massif-press/lancer-data/wiki/EffectObject)
 - [Bonus Damage data](https://github.com/massif-press/lancer-data/wiki/EffectObject#IBonusDamageData)
 - [Resistances](https://github.com/massif-press/lancer-data/wiki/EffectObject#IResistanceData)
