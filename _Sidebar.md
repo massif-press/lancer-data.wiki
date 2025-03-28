@@ -15,6 +15,7 @@
 
 <details open>
 <summary>Licensed Data</summary>
+
 - [Manufacturers (manufacturers.json)](https://github.com/massif-press/lancer-data/wiki/manufacturers)
 - [Frames (frames.json)](https://github.com/massif-press/lancer-data/wiki/frames)
 - [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
