@@ -16,7 +16,7 @@ Weapons are essentially mounted systems that furnish the "Skirmish" and "Barrage
   "license_level": number,
   "effect": EffectObject | string,
   "mount": MountType,
-  "type": WeaponType,
+  "type": WeaponType | WeaponType[],
   "ammo"?: IAmmoData[],
   "cost"?: number
   "barrage"?: boolean,
@@ -87,7 +87,7 @@ Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ### type
 
-Must be one of `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`
+Must be a single string or array of the following values: `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`
 
 # Optional Fields
 
