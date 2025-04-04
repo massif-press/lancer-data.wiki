@@ -11,6 +11,7 @@
 - [Reserves (reserves.json)](https://github.com/massif-press/lancer-data/wiki/reserves)
 - [Skill Triggers (skills.json)](https://github.com/massif-press/lancer-data/wiki/skill-triggers)
 - [Talents (talents.json)](https://github.com/massif-press/lancer-data/wiki/talents)
+- [Bonds (bonds.json)](https://github.com/massif-press/lancer-data/wiki/bonds)
 </details>
 
 <details open>
@@ -38,6 +39,7 @@
 
 - [Manifest (lcp_manifest.json)](https://github.com/massif-press/lancer-data/wiki/manifest)
 - [Base Actions (actions.json)](https://github.com/massif-press/lancer-data/wiki/base-actions)
+- [Downtime Actions (actions.json)](https://github.com/massif-press/lancer-data/wiki/downtime-actions)
 - [Environments (environments.json)](https://github.com/massif-press/lancer-data/wiki/environments)
 - [Manufacturers (manufacturers.json)](https://github.com/massif-press/lancer-data/wiki/manufacturers)
 - [SITREPs (sitreps.json)](https://github.com/massif-press/lancer-data/wiki/sitreps)
