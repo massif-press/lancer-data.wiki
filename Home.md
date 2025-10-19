@@ -2,6 +2,8 @@ JSON data spec for [COMP/CON](https://compcon.app) v3 and later
 
 The `lancer-data` npm package is available at `@massif/lancer-data`
 
+A beta branch is available under the `@beta` tag. Beta-tagged data is in use at the [dev site](https://dev.compcon.app)
+
 # Recent Updates
 
 ## v2 to v3 updates
