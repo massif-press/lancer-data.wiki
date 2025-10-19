@@ -1,16 +1,18 @@
 ## Overview
+
 Adds additional Encounter environments. These must be stored under a file named `environments.json` that contains a single array of environment data objects:
 
 ## Definition
+
 `environments.json`
+
 ```ts
 [
-  {
+  IEnvironmentData: {
     "id": string,
     "name": string,
-    "description": string"
+    "description": string
   },
-  ...
 ]
 ```
 
@@ -29,7 +31,9 @@ The display name of the item
 Detail and rule text. HTML syntax is allowed.
 
 ## Example
+
 from [lancer-data/lib/environments.json](https://github.com/massif-press/lancer-data/blob/master/lib/environments.json)
+
 ```json
   {
     "id": "env_extremeheat",

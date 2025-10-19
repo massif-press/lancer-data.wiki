@@ -9,13 +9,13 @@ In these documents, the data form for Bonuses are represented by `IBonusData` ob
 ```ts
 {
   "id": string,
-  "val": string | number
-  "duration"?: EffectDuration
-  "damage_types"?: DamageType[]
-  "range_types"?: RangeType[]
-  "weapon_types"?: WeaponType[]
-  "weapon_sizes"?: WeaponSize[]
-  "overwrite"?: boolean
+  "val": string | number,
+  "accuracy":? number,
+  "damage_types"?: DamageType[],
+  "range_types"?: RangeType[],
+  "weapon_types"?: WeaponType[],
+  "weapon_sizes"?: WeaponSize[],
+  "overwrite"?: boolean,
   "replace"?: boolean
 }
 ```
@@ -34,57 +34,35 @@ Most bonuses that can take an integer value can also take a [special string](#sp
 
 ## Optional Fields
 
-the `damage_types`, `range_types`, `weapon_types`, and `weapon_sizes` fields are **exclusive** meaning that an item must satisfy all conditions to receive the bonus. For example, a Bonus that included an `Explosive` damage type and a `Launcher` weapon type would only apply to Launchers that dealt Explosive damage.
+The `damage_types`, `range_types`, `weapon_types`, and `weapon_sizes` fields are **exclusive**, meaning that an item must satisfy all conditions to receive the bonus. For example, a Bonus that included an `Explosive` damage type and a `Launcher` weapon type would only apply to Launchers that dealt Explosive damage.
 
 To create eg. a system that increases the damage of all explosive weapons _and_ all ranged weapons, two Bonus objects should be used.
 
-### duration
+### accuracy
 
-Bonuses can take one of the following `duration` strings. Defaults to `permanent`.
-
-| String         | Description                                                                     |
-| -------------- | ------------------------------------------------------------------------------- |
-| permanent      | Bonus is permanent and will not expire. Default value.                          |
-| encounter      | Bonus expires at the end of the scene/encounter.                                |
-| round_X_end    | Bonus expires at the end of the round X rounds from now. 0 for current round.   |
-| round_X_start  | Bonus expires at the start of the round X rounds from now. 0 for current round. |
-| action_X       | Bonus expires at the end of X actions. 1 for next action.                       |
-| move_X         | Bonus expires after X spaces have been moved.                                   |
-| attack_X       | Bonus expires at after X attacks. 1 for next attack.                            |
-| hit_X          | Bonus expires after X successful attacks. 1 for next hit.                       |
-| hit_taken_X    | Bonus expires after X hits are taken. 1 for next hit                            |
-| miss_X         | Bonus expires after X unsuccessful attacks. 1 for next miss.                    |
-| damage_X       | Bonus expires after X damage is dealt.                                          |
-| damage_taken_X | Bonus expires after X damage is taken.                                          |
-
-**NB** Due to the way COMP/CON manages bonuses, Mech Equipment, Pilot Talents, etc. that grant bonuses will always be permanent and cannot expire. An item or action-applied bonus with a `permanent` duration will be removed under the following conditions:
-
-- The item is destroyed or removed from the mech.
-- The pilot sheet is removed
-- The pilot sheet is refreshed or updated from pilot roster data
-- The active mech is changed
-- The mission concludes
+An integer. Adds Accuracy (if positive) or Difficulty (if negative) to the bonus.
 
 ### damage_types
 
-An array of damage types that the bonus applies to. If this field is not present, the bonus will apply to all damage types (if applicable).
+An array of damage types that the bonus applies to. If this field is not present, the bonus will apply to all damage types (if applicable). Valid damage types are: `Kinetic`, `Explosive`, `Energy`, `Heat`, and `Burn`.
 
 ### range_types
 
-An array of range types that the bonus applies to. If this field is not present, the bonus will apply to all range types (if applicable).
+An array of range types that the bonus applies to. If this field is not present, the bonus will apply to all range types (if applicable). Valid range types are: `Melee`, `Threat`, `Range`, `Line`, `Burst`, `Blast`, and `Cone`.
 
 ### weapon_types
 
-An array of weapon types that the bonus applies to. If this field is not present, the bonus will apply to all weapon types (if applicable).
+An array of weapon types that the bonus applies to. Valid weapon types are: `Improvised`, `Melee`, `CQC`, `Rifle`, `Nexus`, `Cannon`, `Launcher`, and `any`. This defaults to `any` if not present.
 
 ### weapon_sizes
 
-An array of weapon sizes that the bonus applies to. If this field is not present, the bonus will apply to all weapon sizes (if applicable).
+An array of weapon sizes that the bonus applies to. Valid weapon sizes are: `Auxiliary`, `Main`, `Heavy`, `Superheavy`, and `any`. This defaults to `any` if not present.
 
 ### overwrite
 
 The `overwrite` flag will _overwrite_ any integer value bonus with the highest bonus of the same type from any source that has an `overwrite` flag. Which is to say: all applicable bonuses of that bonus ID will be collected and everything will be discarded _except for_ the bonus of the highest value _that has an `overwrite` flag_.
-Eg: a mech with items that give +4, +2, +3 (overwrite) and +2 (overwrite) AI Cap will result in a +3 AI Cap bonus.
+
+Eg: a mech with items that give +4, +2, +3 (overwrite) and +2 (overwrite) bonus will result in a +3 bonus.
 This flag is not necessary for non-integer values.
 
 ### replace
@@ -97,18 +75,20 @@ The `overwrite` and `replace` flags can be used together to create equipment tha
 
 Bonuses are collected and added **to the pilot**, meaning that they will persist as long as the item granting the bonus is equipped or active. The definition of "active" can change based on item type:
 
-| Item                                               | Active State Condition                                                   |
-| -------------------------------------------------- | ------------------------------------------------------------------------ |
-| Talent                                             | Always active                                                            |
-| Frame, Frame Trait, Passive CORE Power, CORE Bonus | Mech is registered as active in the Active Mode character sheet          |
-| Active CORE Power                                  | CORE Power has been activated, bonus removed when CORE Power deactivates |
-| Mod                                                | Mod is equipped to equipment that is not destroyed                       |
-| Pilot Gear                                         | Always active                                                            |
-| Reserve                                            | Always active until reserve is used or deleted                           |
-| System                                             | Always active unless system is destroyed or in cascade                   |
-| Weapon                                             | Always active unless weapon is destroyed                                 |
-| Weapon Profile                                     | Active only when the profile is selected and the weapon is not destroyed |
-| Deployable                                         | Deployable has been deployed                                             |
+| Item                | Active State Condition                                                   |
+| ------------------- | ------------------------------------------------------------------------ |
+| Talent              | Always active                                                            |
+| Frame / Frame Trait | Always active                                                            |
+| Passive CORE Power  | Always active                                                            |
+| CORE Bonus          | Always active                                                            |
+| Active CORE Power   | CORE Power has been activated, bonus removed when CORE Power deactivates |
+| Mod                 | Mod is equipped to equipment that is not destroyed                       |
+| Pilot Gear          | Always active                                                            |
+| Reserve             | Always active until reserve is used or deleted                           |
+| System              | Always active unless system is destroyed or in cascade                   |
+| Weapon              | Always active unless weapon is destroyed                                 |
+| Weapon Profile      | Active only when the profile is selected and the weapon is not destroyed |
+| Deployable          | Deployable has been deployed                                             |
 
 ## NPC Bonuses
 
@@ -118,72 +98,98 @@ NPC bonus values can be a single value or an array of three values, one per tier
 
 ## Bonus List
 
-| ID                        | Detail                                       | Values    | Applies  |
-| ------------------------- | -------------------------------------------- | --------- | -------- |
-| `range`                   | Add Range (including Threat) to weapons      | integer   | All      |
-| `damage`                  | Add Damage to weapons                        | integer   | All      |
-| `hp`                      | Add Mech/NPC HP                              | integer   | All      |
-| `armor`                   | Add Mech/NPC Armor                           | integer   | All      |
-| `structure`               | Add Mech/NPC Structure                       | integer   | All      |
-| `stress`                  | Add Mech/NPC Reactor Stress                  | integer   | All      |
-| `heatcap`                 | Add Mech/NPC Heat Capacity                   | integer   | All      |
-| `repcap`                  | Add Mech/NPC Repair Capacity                 | integer   | All      |
-| `speed`                   | Add Mech/NPC Speed                           | integer   | All      |
-| `evasion`                 | Add Mech/NPC Evasion                         | integer   | All      |
-| `edef`                    | Add Mech/NPC E-Defense                       | integer   | All      |
-| `sensor`                  | Add Mech/NPC Sensor Range                    | integer   | All      |
-| `attack`                  | Add Mech/NPC Attack Bonus                    | integer   | All      |
-| `tech_attack`             | Add Mech/NPC Tech Attack                     | integer   | All      |
-| `grapple`                 | Add Mech/NPC Grapple Value                   | integer   | All      |
-| `ram`                     | Add Mech/NPC Ram Value                       | integer   | All      |
-| `save`                    | Add Mech/NPC Save                            | integer   | All      |
-| `sp`                      | Add Mech/NPC SP                              | integer   | All      |
-| `size`                    | Add Mech/NPC Size                            | integer   | All      |
-| `deployable_hp`           | Add HP to all deployed Deployables           | integer   | All      |
-| `deployable_size`         | Add size to all deployed Deployables         | integer   | All      |
-| `deployable_charges`      | Add charges to all deployed Deployables      | integer   | All      |
-| `deployable_armor`        | Add armor to all deployed Deployables        | integer   | All      |
-| `deployable_evasion`      | Add evasion to all deployed Deployables      | integer   | All      |
-| `deployable_edef`         | Add edef to all deployed Deployables         | integer   | All      |
-| `deployable_heatcap`      | Add heatcap to all deployed Deployables      | integer   | All      |
-| `deployable_repcap`       | Add repcap to all deployed Deployables       | integer   | All      |
-| `deployable_sensor_range` | Add sensor range to all deployed Deployables | integer   | All      |
-| `deployable_tech_attack`  | Add tech attack to all deployed Deployables  | integer   | All      |
-| `deployable_save`         | Add save to all deployed Deployables         | integer   | All      |
-| `deployable_speed`        | Add speed to all deployed Deployables        | integer   | All      |
-| `drone_hp`                | Add HP to all deployed Drones                | integer   | All      |
-| `drone_size`              | Add size to all deployed Drones              | integer   | All      |
-| `drone_charges`           | Add charges to all deployed Drones           | integer   | All      |
-| `drone_armor`             | Add armor to all deployed Drones             | integer   | All      |
-| `drone_evasion`           | Add evasion to all deployed Drones           | integer   | All      |
-| `drone_edef`              | Add edef to all deployed Drones              | integer   | All      |
-| `drone_heatcap`           | Add heatcap to all deployed Drones           | integer   | All      |
-| `drone_repcap`            | Add repcap to all deployed Drones            | integer   | All      |
-| `drone_sensor_range`      | Add sensor range to all deployed Drones      | integer   | All      |
-| `drone_tech_attack`       | Add tech attack to all deployed Drones       | integer   | All      |
-| `drone_save`              | Add save to all deployed Drones              | integer   | All      |
-| `drone_speed`             | Add speed to all deployed Drones             | integer   | All      |
-| `deploy_count`            | Gain additional deployable `deploy` action   | integer   | All      |
-| `skill_point`             | Add Pilot Skill Trigger point                | integer   | PC only  |
-| `mech_skill_point`        | Add Mech Skill (HASE) point                  | integer   | PC only  |
-| `talent_point`            | Add Pilot Talent point                       | integer   | PC only  |
-| `license_point`           | Add Pilot License point                      | integer   | PC only  |
-| `cb_point`                | Add Pilot CORE Bonus point                   | integer   | PC only  |
-| `ai_cap`                  | Add AI Capacity                              | integer   | PC only  |
-| `cheap_struct`            | Half cost for Structure repairs              | boolean   | PC only  |
-| `cheap_stress`            | Half cost for Reactor Stress repairs         | boolean   | PC only  |
-| `overcharge`              | Overcharge Track                             | DieRoll[] | PC only  |
-| `limited_bonus`           | Add Limited equipment uses                   | integer   | PC only  |
-| `pilot_hp`                | Add Pilot HP                                 | integer   | PC only  |
-| `pilot_armor`             | Add Pilot Armor                              | integer   | PC only  |
-| `pilot_evasion`           | Add Pilot Evasion                            | integer   | PC only  |
-| `pilot_edef`              | Add Pilot E-Defense                          | integer   | PC only  |
-| `pilot_speed`             | Add Pilot Speed                              | integer   | PC only  |
-| `pilot_gear_slots`        | Increase Pilot Gear capacity                 | integer   | PC only  |
-| `pilot_weapon_slots`      | Increase Pilot Weapon capacity               | integer   | PC only  |
-| `sizes`                   | Add NPC creation size choice                 | size[]    | NPC only |
-| `activations`             | Add Activations per round                    | integer   | NPC only |
-| `activations_pct`         | **Additional** activation/round @ PC count X | integer   | NPC only |
+| ID                        | Detail                                       | Values     | Applies  |
+| ------------------------- | -------------------------------------------- | ---------- | -------- |
+| `range`                   | Add Range (including Threat) to weapons      | integer    | All      |
+| `damage`                  | Add Damage to weapons                        | integer    | All      |
+| `attack_roll`             | Add to attack rolls for weapons              | integer    | All      |
+| `tech_attack`             | Add to tech attack rolls                     | integer    | All      |
+| `hp`                      | Add Mech/NPC HP                              | integer    | All      |
+| `armor`                   | Add Mech/NPC Armor                           | integer    | All      |
+| `structure`               | Add Mech/NPC Structure                       | integer    | All      |
+| `stress`                  | Add Mech/NPC Reactor Stress                  | integer    | All      |
+| `heatcap`                 | Add Mech/NPC Heat Capacity                   | integer    | All      |
+| `repcap`                  | Add Mech/NPC Repair Capacity                 | integer    | All      |
+| `speed`                   | Add Mech/NPC Speed                           | integer    | All      |
+| `evasion`                 | Add Mech/NPC Evasion                         | integer    | All      |
+| `edef`                    | Add Mech/NPC E-Defense                       | integer    | All      |
+| `sensor`                  | Add Mech/NPC Sensor Range                    | integer    | All      |
+| `attack`                  | Add Mech/NPC Attack Bonus                    | integer    | All      |
+| `tech_attack`             | Add Mech/NPC Tech Attack                     | integer    | All      |
+| `grapple`                 | Add Mech/NPC Grapple Value                   | integer    | All      |
+| `ram`                     | Add Mech/NPC Ram Value                       | integer    | All      |
+| `save`                    | Add Mech/NPC Save                            | integer    | All      |
+| `sp`                      | Add Mech/NPC SP                              | integer    | All      |
+| `size`                    | Add Mech/NPC Size                            | integer    | All      |
+| `boost`                   | Add Mech/NPC Boost Speed                     | integer    | All      |
+| `armor_max`               | Modify Max Armor Cap                         | integer    | All      |
+| `accuracy`                | Add Accuracy to weapons                      | integer    | All      |
+| `thrown`                  | Add Thrown to weapons                        | integer    | All      |
+| `threat`                  | Add Threat to weapons                        | integer    | All      |
+| `hull`                    | Hull checks and saves                        | integer    | All      |
+| `agi`                     | Agility checks and saves                     | integer    | All      |
+| `eng`                     | Engineering checks and saves                 | integer    | All      |
+| `sys`                     | Systems checks and saves                     | integer    | All      |
+| `deployable_hp`           | Add HP to all deployed Deployables           | integer    | All      |
+| `deployable_size`         | Add size to all deployed Deployables         | integer    | All      |
+| `deployable_charges`      | Add charges to all deployed Deployables      | integer    | All      |
+| `deployable_armor`        | Add armor to all deployed Deployables        | integer    | All      |
+| `deployable_evasion`      | Add evasion to all deployed Deployables      | integer    | All      |
+| `deployable_edef`         | Add edef to all deployed Deployables         | integer    | All      |
+| `deployable_heatcap`      | Add heatcap to all deployed Deployables      | integer    | All      |
+| `deployable_repcap`       | Add repcap to all deployed Deployables       | integer    | All      |
+| `deployable_sensor_range` | Add sensor range to all deployed Deployables | integer    | All      |
+| `deployable_tech_attack`  | Add tech attack to all deployed Deployables  | integer    | All      |
+| `deployable_save`         | Add save to all deployed Deployables         | integer    | All      |
+| `deployable_speed`        | Add speed to all deployed Deployables        | integer    | All      |
+| `drone_hp`                | Add HP to all deployed Drones                | integer    | All      |
+| `drone_size`              | Add size to all deployed Drones              | integer    | All      |
+| `drone_charges`           | Add charges to all deployed Drones           | integer    | All      |
+| `drone_armor`             | Add armor to all deployed Drones             | integer    | All      |
+| `drone_evasion`           | Add evasion to all deployed Drones           | integer    | All      |
+| `drone_edef`              | Add edef to all deployed Drones              | integer    | All      |
+| `drone_heatcap`           | Add heatcap to all deployed Drones           | integer    | All      |
+| `drone_repcap`            | Add repcap to all deployed Drones            | integer    | All      |
+| `drone_sensor_range`      | Add sensor range to all deployed Drones      | integer    | All      |
+| `drone_tech_attack`       | Add tech attack to all deployed Drones       | integer    | All      |
+| `drone_save`              | Add save to all deployed Drones              | integer    | All      |
+| `drone_speed`             | Add speed to all deployed Drones             | integer    | All      |
+| `deploy_count`            | Gain additional deployable `deploy` action   | integer    | All      |
+| `skill_point`             | Add Pilot Skill Trigger point                | integer    | PC only  |
+| `mech_skill_point`        | Add Mech Skill (HASE) point                  | integer    | PC only  |
+| `talent_point`            | Add Pilot Talent point                       | integer    | PC only  |
+| `license_point`           | Add Pilot License point                      | integer    | PC only  |
+| `cb_point`                | Add Pilot CORE Bonus point                   | integer    | PC only  |
+| `ai_cap`                  | Add AI Capacity                              | integer    | PC only  |
+| `cheap_struct`            | Half cost for Structure repairs              | boolean    | PC only  |
+| `cheap_stress`            | Half cost for Reactor Stress repairs         | boolean    | PC only  |
+| `overcharge`              | Overcharge Track                             | DieRoll[]  | PC only  |
+| `limited_bonus`           | Add Limited equipment uses                   | integer    | PC only  |
+| `pilot_hp`                | Add Pilot HP                                 | integer    | PC only  |
+| `pilot_armor`             | Add Pilot Armor                              | integer    | PC only  |
+| `pilot_evasion`           | Add Pilot Evasion                            | integer    | PC only  |
+| `pilot_edef`              | Add Pilot E-Defense                          | integer    | PC only  |
+| `pilot_speed`             | Add Pilot Speed                              | integer    | PC only  |
+| `pilot_armor_slots`       | Increase Pilot Armor capacity                | integer    | PC only  |
+| `pilot_gear_slots`        | Increase Pilot Gear capacity                 | integer    | PC only  |
+| `pilot_weapon_slots`      | Increase Pilot Weapon capacity               | integer    | PC only  |
+| `mount_accuracy`          | Add Accuracy to all mounted weapons          | integer    | PC only  |
+| `mount_range`             | Add Range to all mounted weapons             | integer    | PC only  |
+| `mount_damage`            | Add Damage to all mounted weapons            | integer    | PC only  |
+| `mount_damage_type`       | Override damage type of all mounted weapons  | DamageType | PC only  |
+| `mount_range_type`        | Override range type of all mounted weapons   | RangeType  | PC only  |
+| `mount_weapon_type`       | Override weapon type of all mounted weapons  | WeaponType | PC only  |
+| `add_mount`               | Gain additional mount                        | string\*   | PC only  |
+| `sizes`                   | Add NPC creation size choice                 | size[]     | NPC only |
+| `activations`             | Add Activations per round                    | integer    | NPC only |
+| `activations_pct`         | **Additional** activation/round @ PC count X | integer    | NPC only |
+| `no_mods`                 | Cannot equip mods                            | boolean    | NPC only |
+
+### add_mount
+
+`add_mount` values take a string of the following format: `mount_type:max_mounts` where `mount_type` is one of `Aux`|`Aux/Aux`|`Aux/Main`|`Main`|`Heavy`|`Superheavy` and `max_mounts` is an integer representing the maximum number of mounts of that the Mech can have, at or over which the additional mount will not be added.
+
+For examples, a values of `main:3` will add an additional main mount to the mech if it has 2 or fewer total mounts, but will not add a mount if the mech already has 3 or more total mounts.
 
 ### Statuses and Conditions
 
@@ -215,27 +221,33 @@ This will roll 1d6, 2d20, subtract 2, add 3d6, and add 1d20. The result will be 
 
 Any `integer` type bonus can be replaced with one of the following special value strings surrounded in brackets (eg. `"{ll}"`):
 
-| ID            | Value                   |
-| ------------- | ----------------------- |
-| `ll`          | Pilot License Level     |
-| `grit`        | Pilot Grit              |
-| `size`        | Mech/NPC Size           |
-| `hp`          | Mech/NPC Current HP     |
-| `max_hp`      | Mech/NPC Max HP         |
-| `speed`       | Mech/NPC Speed          |
-| `evasion`     | Mech/NPC Evasion        |
-| `edef`        | Mech/NPC E-Defense      |
-| `tech_attack` | Mech/NPC Tech Attack    |
-| `overshield`  | Mech/NPC Overshield     |
-| `armor`       | Mech/NPC Armor          |
-| `heatcap`     | Mech/NPC Heat Capacity  |
-| `stress`      | Mech/NPC Reactor Stress |
-| `structure`   | Mech/NPC Structure      |
-| `sensor`      | Mech Sensor Range       |
-| `sp`          | Mech SP                 |
-| `hull`        | PC/NPC HASE Hull        |
-| `agi`         | PC/NPC HASE Agility     |
-| `sys`         | PC/NPC HASE Systems     |
-| `eng`         | PC/NPC HASE Engineering |
+| ID                  | Value                           |
+| ------------------- | ------------------------------- |
+| `ll`                | Pilot License Level             |
+| `tier`              | NPC Tier                        |
+| `grit`              | Pilot Grit                      |
+| `size`              | Mech/NPC Size                   |
+| `hp`                | Mech/NPC Max HP                 |
+| `current_hp`        | Mech/NPC Current HP             |
+| `speed`             | Mech/NPC Speed                  |
+| `evasion`           | Mech/NPC Evasion                |
+| `edef`              | Mech/NPC E-Defense              |
+| `tech_attack`       | Mech/NPC Tech Attack            |
+| `overshield`        | Mech/NPC Overshield             |
+| `armor`             | Mech/NPC Armor                  |
+| `heatcap`           | Mech/NPC Heat Capacity          |
+| `heat`              | Mech/NPC Current Heat           |
+| `stress`            | Mech/NPC Max Reactor Stress     |
+| `current_stress`    | Mech/NPC Current Reactor Stress |
+| `structure`         | Mech/NPC Structure              |
+| `current_structure` | Mech/NPC Current Structure      |
+| `repcap`            | Mech/NPC Repair Capacity        |
+| `sensor`            | Mech Sensor Range               |
+| `save`              | Mech/NPC Save                   |
+| `sp`                | Mech SP                         |
+| `hull`              | PC/NPC HASE Hull                |
+| `agi`               | PC/NPC HASE Agility             |
+| `sys`               | PC/NPC HASE Systems             |
+| `eng`               | PC/NPC HASE Engineering         |
 
 additionally, strings will be evaluated as an expression, then rounded up to the nearest integer, so `"2 + {ll}"` or `({grit}/2) + 1` are both valid expressions.

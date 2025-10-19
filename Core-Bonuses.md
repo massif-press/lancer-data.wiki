@@ -2,31 +2,29 @@
 
 Adds additional Core Bonuses for PCs to select on level up. These must be stored under a file named `core_bonuses.json` that contains a single array of core bonus data objects.
 
-Many of Core Bonus effects are hardcoded, which is something to keep in mind when writing LCPs that contain CORE Bonuses with unique mechanics. If the fields above can't mechanically satisfy bonus requirements you should make this explicit in the `effect` and `mounted_effect` descriptions.
+Many Core Bonus effects are hardcoded, which is something to keep in mind when writing LCPs that contain CORE Bonuses with unique mechanics. If the fields above can't mechanically satisfy bonus requirements you should make this explicit in the `effect` and `mounted_effect` descriptions.
 
 ## Definition
 
 `core_bonuses.json`
 
 ```ts
-[
-  {
-    "id": string,
-    "name": string,
-    "source": string,
-    "effect": EffectObject | string,
-    "description": string,
-    "mounted_effect"?: string
-    "actions"?: IActionData[],
-    "bonuses"?: IBonusData[]
-    "synergies"?: ISynergyData[]
-    "deployables"?: IDeployableData[],
-    "counters"?: ICounterData[],
-    "integrated"?: string[]
-    "special_equipment"?: string[]
-  },
-  ...
-]
+ICoreBonusData: {
+  "id": string,
+  "name": string,
+  "source": string,
+  "effect": string,
+  "description": string,
+  "mounted_effect"?: string,
+  "active_effects"?: IEffectObject[],
+  "actions"?: IActionData[],
+  "bonuses"?: IBonusData[]
+  "synergies"?: ISynergyData[]
+  "deployables"?: IDeployableData[],
+  "counters"?: ICounterData[],
+  "integrated"?: string[]
+  "special_equipment"?: string[]
+}
 ```
 
 ## Required Fields
@@ -45,7 +43,7 @@ The `source` field must match a Manufacturer ID
 
 ### effect
 
-This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/effect-object) or string (HTML syntax is allowed).
+Rules text. HTML syntax is allowed.
 
 ### description
 
@@ -56,6 +54,10 @@ Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 ### mounted_effect
 
 `mounted_effect` furnishes the mount prepend panel when a mount-related CORE Bonus is installed.
+
+### active_effects
+
+See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
 
 ### actions
 
@@ -89,7 +91,7 @@ Integrated weapons are automatically installed to the frame when their parent it
 
 An array of [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment) IDs.
 
-Unlike integrated items, these are not automatically installed to the frame when their parent item is equipped. Instead, they are made available in the Mech Equipment selector when the parent item is equipped.
+Unlike integrated items, these **are not** automatically installed to the frame when their parent item is equipped. Instead, they are made available in the Mech Equipment selector when the parent item is equipped.
 
 ## Example
 

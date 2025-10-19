@@ -11,12 +11,15 @@
 - [Reserves (reserves.json)](https://github.com/massif-press/lancer-data/wiki/reserves)
 - [Skill Triggers (skills.json)](https://github.com/massif-press/lancer-data/wiki/skill-triggers)
 - [Talents (talents.json)](https://github.com/massif-press/lancer-data/wiki/talents)
+- [Downtime Actions (downtime_actions.json)](https://github.com/massif-press/lancer-data/wiki/downtime_actions)
 </details>
 
 <details open>
 <summary>Licensed Data</summary>
 
 - [Frames (frames.json)](https://github.com/massif-press/lancer-data/wiki/frames)
+  - [Frame Traits](https://github.com/massif-press/lancer-data/wiki/frame-traits)
+  - [Core Systems](https://github.com/massif-press/lancer-data/wiki/core-systems)
 - [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment)
   - [Mech Weapons (weapons.json)](https://github.com/massif-press/lancer-data/wiki/weapons)
   - [Mech Systems (systems.json)](https://github.com/massif-press/lancer-data/wiki/systems)
@@ -42,5 +45,18 @@
 - [SITREPs (sitreps.json)](https://github.com/massif-press/lancer-data/wiki/sitreps)
 - [Statuses & Conditions (statuses.json)](https://github.com/massif-press/lancer-data/wiki/statuses-&-conditions)
 - [Tables (tables.json)](https://github.com/massif-press/lancer-data/wiki/tables)
+- [Lists (lists.json)](https://github.com/massif-press/lancer-data/wiki/lists)
 - [Tags (tags.json)](https://github.com/massif-press/lancer-data/wiki/tags)
+
+---
+
+- [Active Effects](https://github.com/massif-press/lancer-data/wiki/active-effects)
+- [Damage Data](https://github.com/massif-press/lancer-data/wiki/damage)
+- [Range Data](https://github.com/massif-press/lancer-data/wiki/range)
+- [Actions Data](https://github.com/massif-press/lancer-data/wiki/actions)
+- [Bonuses Data](https://github.com/massif-press/lancer-data/wiki/bonuses)
+- [Synergies Data](https://github.com/massif-press/lancer-data/wiki/synergies)
+- [Deployables Data](https://github.com/massif-press/lancer-data/wiki/deployables)
+- [Counters Data](https://github.com/massif-press/lancer-data/wiki/counters)
+
 </details>

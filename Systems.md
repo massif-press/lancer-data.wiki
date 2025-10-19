@@ -15,8 +15,8 @@ Systems are installed into the Systems block of Mechs and represent any mech equ
     "license_id": string,
     "license_level": number,
     "type"?: SystemType
-    "effect"?: string, // v-html
-    "description"?: string, // v-html
+    "effect"?: string,
+    "description"?: string,
     "sp"?: number,
     "tags"?: ITagData[],
     "actions"?: IActionData[],
@@ -28,6 +28,7 @@ Systems are installed into the Systems block of Mechs and represent any mech equ
     "counters"?: ICounterData[],
     "integrated"?: string[]
     "special_equipment"?: string[]
+    "active_effects"?: IEffectObject[]
   },
 ```
 
@@ -67,7 +68,7 @@ If omitted, the system is given the type `"System"`.
 
 ### effect
 
-This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/effect-object) or string (HTML syntax is allowed).
+Rules text. HTML syntax is allowed.
 
 ### description
 
@@ -122,3 +123,41 @@ Integrated weapons are automatically installed to the frame when their parent it
 An array of An array of integrated [Mech Equipment](https://github.com/massif-press/lancer-data/wiki/mech-equipment) IDs.
 
 Unlike integrated items, these are not automatically installed to the frame when their parent item is equipped. Instead, they are made available in the Mech Equipment selector when the parent item is equipped.
+
+### active_effects
+
+See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects). These effects will be applied to the mech when the system is installed and are not dependent on system activation.
+
+## Example
+
+from [lancer-data/lib/systems.json](https://github.com/massif-press/lancer-data/blob/master/lib/systems.json)
+
+```json
+ {
+  "id": "ms_hunter_lock",
+  "name": "Hunter Lock",
+  "sp": 2,
+  "tags": [
+    {
+      "id": "tg_unique"
+    }
+  ],
+  "source": "HORUS",
+  "license": "Pegasus",
+  "license_level": 1,
+  "actions": [
+    {
+      "activation": "Quick",
+      "detail": "Choose a character within Sensors: for the rest of the scene, your first successful ranged or melee attack against them each round deals +3 bonus damage. You cannot choose a new target until your current target is destroyed or the scene ends.",
+      "add_special": [
+        {
+          "attribute": "Hunter Lock Target",
+          "detail": "The Pegasus's first successful ranged or melee attack against you each round deals +3 bonus damage."
+        }
+      ]
+    }
+  ],
+  "description": "“A mind’s first charge is to never lose sight of her enemy. When she can affix them in her eye, she can kill them with a blink.”<ul><li>Excerpt from the Boundary Codex.</li></ul>",
+  "license_id": "mf_pegasus"
+},
+```

@@ -1,8 +1,11 @@
 ## Overview
+
 A file named `lcp_manifest.json` which contains LCP metadata. This file is **required** for all LCPs.
 
 ## Definition
+
 `lcp_manifest.json`
+
 ```ts
 {
   "name": string,
@@ -12,6 +15,7 @@ A file named `lcp_manifest.json` which contains LCP metadata. This file is **req
   "image_url"?: string,
   "website"?: string,
   "dependencies"?: LcpDependency[]
+  "v3"?: boolean
 }
 ```
 
@@ -53,8 +57,10 @@ LCPs can declare dependencies: other LCPs required for it to function. These dep
 
 COMP/CON will automatically sort and load LCPs in order based on required dependencies, and will not load an LCP if it has an unsatisfied dependency. The user will be notified of any missing dependencies in the Content Pack Manager.
 
-#LcpDependency
+# LcpDependency
+
 ## Definition
+
 ```ts
 {
   "name": string, // name of the dependency
@@ -62,6 +68,7 @@ COMP/CON will automatically sort and load LCPs in order based on required depend
   "link"?: string // link to the dependency's website
 }
 ```
+
 ## Required Fields
 
 ## name
@@ -78,3 +85,7 @@ The `version` field must be a [semver](https://semver.org/) version string, and 
 ### link
 
 The `link` field is optional, and if provided will be displayed in the Content Pack Manager to help users find and download the required content packs. While this is not a required field, it is strongly recommended.
+
+### v3
+
+If `v3` is true, this LCP is marked as compatible with COMP/CON v3. If omitted or false, the LCP is considered compatible only with COMP/CON v2. This field is optional, but strongly recommended for all new LCPs. This will not prevent any loading or functionality, but v3-compatible LCPs will be highlighted in the Content Pack Manager and Active Mode UI.

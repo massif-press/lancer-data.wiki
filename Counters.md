@@ -37,3 +37,19 @@ Minimum user selectable value. Defaults to `-MAX_INT`
 ### max
 
 Maximum user selectable value. Defaults to `MAX_INT`
+
+## Example
+
+from [lancer-data/lib/systems.json](https://github.com/massif-press/lancer-data/blob/master/lib/systems.json)
+
+```json
+"counters": [
+  {
+    "id": "ctr_monitor_module",
+    "name": "Monitor Module",
+    "default_value": 0,
+    "min": 0,
+    "max": 3
+  }
+]
+```

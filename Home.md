@@ -11,13 +11,24 @@ C/C v3 is backwards compatible with v2 data, however v3 expands several item typ
 - [License Collection format](https://github.com/massif-press/lancer-data/wiki/License-Collection-Format)
 - [`deprecated` flag](#deprecated-items)
 - [inline SVGs](https://github.com/massif-press/lancer-data/wiki/Inline-SVGs)
-- [Effect objects](https://github.com/massif-press/lancer-data/wiki/EffectObject)
-- [Bonus Damage data](https://github.com/massif-press/lancer-data/wiki/EffectObject#IBonusDamageData)
-- [Resistances](https://github.com/massif-press/lancer-data/wiki/EffectObject#IResistanceData)
-- [Saving Throw data](https://github.com/massif-press/lancer-data/wiki/EffectObject#ISaveRollData)
+- [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
+- [Bonus Damage data](https://github.com/massif-press/lancer-data/wiki/active-effects#IBonusDamageData)
+- [Resistances](https://github.com/massif-press/lancer-data/wiki/active-effects#IResistanceData)
+- [Saving Throw data](https://github.com/massif-press/lancer-data/wiki/active-effects#ISaveRollData)
 - [Additional Bonuses](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 - [NPC spec](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates)
 - [Eidolons](https://github.com/massif-press/lancer-data/wiki/eidolons)
+- `Improvised` has been added as a weapon type for bonuses
+- [Tables](https://github.com/massif-press/lancer-data/wiki/tables) supports LCP-defined tables
+
+As well as the following (non-breaking) changes:
+
+- Actions no longer have a `init` field, which has been obviated by the new Effect Objects
+- Actions no longer have a `tech_attack` field, which is now inferred by `activation` type
+- The `log` flavor field on Actions has been removed, as it is no longer used in C/Cv3
+- Weapon `on_miss`/`on_attack`/`on_hit`/`on_crit` fields have been replaced by Effect Objects. String values will be automatically converted to Effect Objects on import.
+- Frame Traits no longer have a `use` field, and usable traits should be rendered with Actions or Effect Objects instead.
+- The old `tables.json` has been renamed to `lists.json`
 
 # Overview
 

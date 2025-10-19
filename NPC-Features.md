@@ -16,22 +16,23 @@ or in collection style, which must be included alongside an NPC Class or Templat
 
 ## Definition
 
-```js
-{
-  id: string;
-  name: string | EffectObject;
-  type: "reaction" | "system" | "tech" | "weapon" | "trait",
-  base?: boolean;
-  deprecated?: boolean;
-  effect?: string;
-  hide_active?: boolean;
-  build_feature?: boolean;
-  mod?: IFeatureModData;
-  tags?: ITagData[];
-  actions?: IActionData[];
-  bonuses?: IBonusData[];
-  synergies?: ISynergyData[];
-  deployables?: IDeployableData[];
+```ts
+INpcFeatureData: {
+  "id": string;
+  "name": string | EffectObject;
+  "type": "reaction" | "system" | "tech" | "weapon" | "trait",
+  "base"?: boolean;
+  "deprecated"?: boolean;
+  "effect"?: string;
+  "hide_active"?: boolean;
+  "build_feature"?: boolean;
+  "mod"?: string;
+  "tags"?: ITagData[];
+  "actions"?: IActionData[];
+  "bonuses"?: IBonusData[];
+  "synergies"?: ISynergyData[];
+  "deployables"?: IDeployableData[];
+  "active_effects"?: IEffectObject[];
 }
 ```
 
@@ -77,21 +78,9 @@ These features have no effect in an encounter and are only related to the constr
 
 ### mod
 
-`mod` is a new COMP/CON feature in v3, where NPC Features that modify another feature (eg. the Aegis' Adaptive Shielding) are collected in the UI. If a Feature modifies another Feature, it takes a `mod` property of the following structure:
+`mod` is a new COMP/CON feature in v3, where NPC Features that modify another feature (eg. the Aegis' Adaptive Shielding) are collected in the UI. If a Feature modifies another Feature, it takes a `mod` property of the target Feature's `id`.
 
-#### IFeatureModData
-
-```js
-{
-  target: string;
-  add_effect?: string;
-  add_bonuses?: IBonusData[];
-  add_tags?: ITagData[];
-  add_deployables?: IDeployableData[];
-}
-```
-
-Where `target` is the item `id`, and the remaining properties are added to the original Feature's effect, bonus array, tag array, and deployable array respectively.
+The properties of the data are added to the target Feature's effect, bonus array, tag array, and deployable array.
 
 ### tags
 
@@ -124,7 +113,7 @@ See [ItemSynergyData](https://github.com/massif-press/lancer-data/wiki/isynergyd
 
 See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideployabledata)
 
-NPCs will not use the following properties:
+NPCs will **not** use the following properties:
 
 ```js
   "deactivation"?: ActivationType,

@@ -95,67 +95,17 @@ Frame sizes can be any positive integer or **0.5**, which will be correctly rend
 
 ### traits
 
-An array of one or more IFrameTraitData:
-
-#### IFrameTraitData
-
-```ts
-{
-  "name": string,
-  "description": string,
-  "use"?: 'Turn' | 'Next Turn' | 'Round' | 'Next Round' | 'Scene' | 'Encounter' | 'Mission',
-  "actions"?: IActionData[],
-  "bonuses"?: IBonusData[]
-  "synergies"?: ISynergyData[]
-  "deployables"?: IDeployableData[],
-  "counters"?: ICounterData[],
-  "integrated"?: string[]
-  "special_equipment"?: string[]
-},
-```
-
-`description` supports HTML syntax
-
-Including a `use` value will give it a button in the Player Active Mode that will appear on the Active Sheet as well as in the "Other" Action Menu. This will log the action and prevent its reuse (until the specified step). `Scene` and `Encounter` are handled the same. Any other value will cause the button to render and the trait usage to be logged, but will not disable the button on use.
+An array of IFrameTraitData. See [Frame Traits](https://github.com/massif-press/lancer-data/wiki/frame-traits) for more information.
 
 ### core_system
 
-## ICoreSystemData
+An ICoreSystemData object. See [Core Systems](https://github.com/massif-press/lancer-data/wiki/core-systems) for more information.
 
-```ts
-{
-  "name": string,
-  "active_name": string,
-  "active_effect": string,
-  "activation": ActivationType,
-  "description"?: string,
-  "deactivation"?: ActivationType,
-  "use"?: 'Round' | 'Next Round' | 'Scene' | 'Encounter' | 'Mission',
-  "active_actions"?: IActionData[],
-  "active_bonuses"?: IBonusData[],
-  "active_synergies"?: ISynergyData[],
-  "passive_name"?: string,
-  "passive_effect"?: string,
-  "passive_actions"?: IActionData[],
-  "passive_bonuses"?: IActionData[],
-  "passive_synergies": ISynergyData[],
-  "deployables"?: IDeployableData[],
-  "counters"?: ICounterData[],
-  "integrated"?: string[]
-  "special_equipment"?: string[]
-  "tags"?: ITagData[]
-}
-```
-
-The `use` value in the CORE System data relates to how long the `active_effect` text is shown as part of the CORE Power Engaged UI element. For example, if set to `Next Round`, the CORE Power Engaged UI element will disappear after the player ends the round **after** the round in which the player activated the system. If set to `Mission`, it will only disappear after the player presses the confirmation button on the End Mission modal. If there is no `use` value, the CORE System remains activated for the remainder of the mission, or until the `deactivation` action is taken, whichever comes first.
-
-`active_actions`, `active_bonuses`, and `active_synergies` are only available from when the CORE System is activated (action type dictated by the`activation` value) until it is deactivated (`deactivation` action type) or the`use` condition is met, as described above.
-
-`passive_actions`, `passive_bonuses`, and `passive_synergies`, on the other hand, persist as if they were granted by normally installed systems.
+## Optional Fields
 
 ### specialty
 
-The `specialty` field is used to denote nonstandard, frameless licenses in homebrew, expansions, etc. This may take a boolean that, if true, will hide the associated frame and mark the license with a "Specialty" flag, but may also take an IPrerequisite object:
+The `specialty` field is used to denote nonstandard, frameless licenses in homebrew, expansions, etc. This is a boolean that, if true, will hide the associated frame and mark the license with a "Specialty" flag, but may also take an IPrerequisite object:
 
 ```ts
 {
@@ -166,13 +116,16 @@ The `specialty` field is used to denote nonstandard, frameless licenses in homeb
 ```
 
 Where `source` is a Manufacturer ID and `min_rank` indicates the minimum rank of one of that Manufacturer's licenses the Pilot must have unlocked to get access to this license.
+
 If the `cumulative` flag is set, the Pilot must have at least a `min_rank` of that manufacturer's licenses, similar to how CORE Bonuses are gated.
 
-For further information, see Kai Tave's "Field Guide to Suldan" supplement.
+For further information, see [Kai Tave's "Field Guide to Suldan" supplement]().
 
 ### variant
 
-The name of the frame for which this item is a variant
+The ID of the frame for which this item is a variant. This is **only** required if the frame is a variant of another frame. This should match the `id` of the target frame.
+
+This may also be the `name` of the target frame, for compatibility with older data files, but using the `id` is preferred.
 
 ### img_url
 
@@ -181,3 +134,110 @@ A remotely hosted image URL for default frame artwork.
 ### y_pos
 
 A vertical offset for frame artwork in COMP/CON's frame banner UI
+
+## Examples
+
+from [lancer-data/lib/frames.json](https://github.com/massif-press/lancer-data/blob/master/lib/frames.json)
+
+```json
+{
+  "id": "mf_deaths_head",
+  "license_level": 2,
+  "source": "SSC",
+  "name": "Death’s Head",
+  "mechtype": ["Artillery"],
+  "y_pos": 40,
+  "description": "The Death’s Head is Smith-Shimano’s answer to the need for a chassis solution to long-range, low-splash strike actions. Sacrificing raw hull strength for peerless stability and alacrity, the Death’s Head is a maneuverable fire-support platform able to avoid incoming fire while maintaining a near-perfect lock on its targets. Its unique hexapedal form allows for rapid, low-profile movement in all directions.<br>As an aggressive and line-focused chassis, the Death’s Head is one of the most popular models for Union Navy and Union Department of Justice and Human Rights officers. It is a combat chassis through and through; as the Death’s Head is a chassis produced under SSC’s BELLA CIAO line, there is no civilian analog.",
+  "mounts": ["Main/Aux", "Heavy"],
+  "stats": {
+    "size": 1,
+    "structure": 4,
+    "stress": 4,
+    "armor": 0,
+    "hp": 8,
+    "evasion": 10,
+    "edef": 8,
+    "heatcap": 6,
+    "repcap": 2,
+    "sensor_range": 20,
+    "tech_attack": 0,
+    "save": 10,
+    "speed": 5,
+    "sp": 6
+  },
+  "traits": [
+    {
+      "name": "Neurolink",
+      "description": "The Death’s Head may reroll its first ranged attack each round, but must keep the second result.",
+      "active_effects": [
+        {
+          "name": "Neurolink",
+          "frequency": "1/round",
+          "condition": "You make a ranged attack",
+          "detail": "You may reroll your first ranged attack each round, but must keep the second result."
+        }
+      ]
+    },
+    {
+      "name": "Perfected Targeting",
+      "description": "The Death’s Head gains an additional +1 to all ranged attack rolls.",
+      "bonuses": [
+        {
+          "id": "attack",
+          "val": 1,
+          "weapon_types": ["Rifle", "Cannon", "Launcher", "CQB", "Nexus"]
+        }
+      ]
+    }
+  ],
+  "core_system": {
+    "name": "Precognitive Targeting",
+    "description": "Precognition is the next step in human/AI interaction. Using a neural bridge, SSC’s precognitive targeting system allows pilots to learn constantly and unconsciously from data gathered in the field, equipping them to read situations before they develop. Precognition is highly experimental and the precise mechanisms unknown even to the designers, so SSC recommends limited, monitored use of this system.",
+    "active_name": "Neural Shunt",
+    "active_effect": "For the rest of this scene, you gain the Mark for Death action.",
+    "active_effects": [
+      {
+        "name": "Mark for Death Focus",
+        "detail": "Deal bonus damage to your Marked for Death target based on weapon size (aux: 1d6, main: 2d6, heavy or larger: 3d6) on ranged critical hits against them, as long as they aren’t in cover or within range 5.",
+        "condition": "You are focusing on a target (Marked for Death)"
+      }
+    ],
+    "active_actions": [
+      {
+        "name": "Mark for Death",
+        "activation": "Full",
+        "detail": "Choose a character within range 30 but further than range 5 to focus on; while focusing, you become Immobilized and can’t take reactions, but you deal bonus damage based on weapon size (aux: 1d6, main: 2d6, heavy or larger: 3d6) on ranged critical hits against them, as long as they aren’t in cover or within range 5.<br>You may only focus on one character at a time. As a protocol, you may cease focusing on a target.",
+        "range": [
+          {
+            "type": "Burst",
+            "val": 30,
+            "min": 5
+          }
+        ],
+        "add_status": [
+          {
+            "id": "immobilized",
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "name": "Cease Focus",
+        "activation": "Protocol",
+        "detail": "End your focus on a <b>Mark for Death</b> target."
+      }
+    ],
+    "active_synergies": [
+      {
+        "locations": ["attack"],
+        "detail": "While focused (Marked for Death) on a target, you deal bonus damage based on weapon size (aux: 1d6, main: 2d6, heavy or larger: 3d6) on ranged critical hits against them, as long as they aren’t in cover or within range 5."
+      }
+    ],
+    "use": "Encounter",
+    "activation": "Protocol"
+  },
+  "data_type": "frame",
+  "image_url": "https://d2c79xe1p61csc.cloudfront.net/frames/mf_deaths_head.png",
+  "license_id": "mf_deaths_head"
+}
+```

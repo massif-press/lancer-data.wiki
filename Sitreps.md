@@ -1,17 +1,20 @@
 ## Overview
+
 Adds additional preset SITREPs in the Encounter Builder. These must be stored under a file named `sitreps.json` that contains a single array of sitrep data objects:
 
 ## Definition
+
 `sitreps.json`
+
 ```ts
-[  
+[
   {
     "id": string,
     "name": string,
-    "description": string, 
-    "deployment"?: string, 
-    "objective"?: string, 
-    "extraction"?: string, 
+    "description": string,
+    "deployment"?: string,
+    "objective"?: string,
+    "extraction"?: string,
     "conditions"?: { title: string, condition: string }[]
   },
   ...
@@ -49,10 +52,11 @@ Optional extraction rules or details. HTML syntax allowed.
 ### conditions
 
 Optional additional rules, details, clarifications, etc. Conditions are in the following format:
+
 ```ts
 {
-  title: string,
-  condition: string
+  "title": string,
+  "condition": string
 }
 ```
 
@@ -65,7 +69,9 @@ The title of the condition.
 Condition detail or rules text.
 
 ## Example
+
 from [lancer-data/lib/sitreps.json](https://github.com/massif-press/lancer-data/blob/master/lib/sitreps.json)
+
 ```json
   {
     "id": "sitrep_escort",

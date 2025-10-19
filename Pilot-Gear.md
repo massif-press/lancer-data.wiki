@@ -13,24 +13,22 @@ Adds additional gear items for Pilots. Pilot Gear/Equipment is collected in one 
 `pilot_gear.json`
 
 ```ts
-[
-  {
-    "id": string,
-    "name": string,
-    "type": "Weapon",
-    "description"?: string,
-    "effect"?: EffectObject | string,
-    "range"?: IRangeData[],
-    "damage"?: IDamageData[],
-    "tags"?: ITagData[],
-    "actions"?: IActionData[],
-    "bonuses"?: IBonusData[],
-    "synergies"?: ISynergyData[],
-    "deployables"?: IDeployableData[],
-    "counters"?: ICounterData[]
-  },
-  ...
-]
+IPilotGearData: {
+  "id": string,
+  "name": string,
+  "type": "Weapon",
+  "description"?: string,
+  "effect"?: EffectObject | string,
+  "range"?: IRangeData[],
+  "damage"?: IDamageData[],
+  "tags"?: ITagData[],
+  "actions"?: IActionData[],
+  "bonuses"?: IBonusData[],
+  "synergies"?: ISynergyData[],
+  "deployables"?: IDeployableData[],
+  "counters"?: ICounterData[]
+  "active_effects"?: IEffectObject[],
+},
 ```
 
 ## Required Fields
@@ -88,6 +86,10 @@ See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideplo
 ### counters
 
 See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
+
+### active_effects
+
+See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects). These effects will be applied to the pilot, not the mech.
 
 ## Example
 
