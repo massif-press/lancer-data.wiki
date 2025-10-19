@@ -4,7 +4,7 @@ Unique Item IDs are crucial to correct functionality in COMP/CON. They are used 
 
 Longer IDs are preferred, as they are less likely to conflict with other items. It is also recommended to use a consistent naming convention for your IDs, such as using a prefix or suffix to indicate the item type or source. A recommended format is to use the following pattern:
 
-```json
+```
 {lcp-prefix}_{item_type}_{item_name}
 ```
 
