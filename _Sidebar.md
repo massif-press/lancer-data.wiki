@@ -12,11 +12,13 @@
 - [Skill Triggers (skills.json)](https://github.com/massif-press/lancer-data/wiki/skill-triggers)
 - [Talents (talents.json)](https://github.com/massif-press/lancer-data/wiki/talents)
 - [Downtime Actions (downtime_actions.json)](https://github.com/massif-press/lancer-data/wiki/downtime_actions)
+- [Bonds (bonds.json)](https://github.com/massif-press/lancer-data/wiki/bonds)
 </details>
 
 <details open>
 <summary>Licensed Data</summary>
 
+- [Manufacturers (manufacturers.json)](https://github.com/massif-press/lancer-data/wiki/manufacturers)
 - [Frames (frames.json)](https://github.com/massif-press/lancer-data/wiki/frames)
   - [Frame Traits](https://github.com/massif-press/lancer-data/wiki/frame-traits)
   - [Core Systems](https://github.com/massif-press/lancer-data/wiki/core-systems)
@@ -40,6 +42,7 @@
 
 - [Manifest (lcp_manifest.json)](https://github.com/massif-press/lancer-data/wiki/manifest)
 - [Base Actions (actions.json)](https://github.com/massif-press/lancer-data/wiki/base-actions)
+- [Downtime Actions (actions.json)](https://github.com/massif-press/lancer-data/wiki/downtime-actions)
 - [Environments (environments.json)](https://github.com/massif-press/lancer-data/wiki/environments)
 - [Manufacturers (manufacturers.json)](https://github.com/massif-press/lancer-data/wiki/manufacturers)
 - [SITREPs (sitreps.json)](https://github.com/massif-press/lancer-data/wiki/sitreps)
