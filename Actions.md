@@ -57,7 +57,6 @@ Actions must have a `detail` field, which is a string of HTML-enabled content th
 - Use `<b>` tags to highlight keywords or important phrases
 - Use `<i>` tags for flavor text or non-mechanical information that is not essential to understanding the action
 - The `detail` field should **not** include activation cost, frequency, duration, or conditions. These should be handled by the relevant fields of the Active Effect object.
-- The `detail` field should include **all** rules text, even if it duplicates rules text elsewhere on the item or action.
 - The `detail` field should always be written in the second person present tense ("You gain...", "Your mech...", "When you...").
 - The `detail` field should be written in a way that makes sense when read in isolation, without context of the parent item or action, and should reflect the source text as closely as possible.
 - Origin of the effect (item name, action name, etc.) should not be included in the `detail` field, as this is automatically furnished by COMP/CON on object hydration.
