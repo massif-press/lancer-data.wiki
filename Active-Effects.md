@@ -33,6 +33,7 @@ active_effect: {
   "remove_special"?: string[],
   "add_other"?: IOtherEffectData[],
   "save"?: IEffectSaveData,
+  "attack"?: "melee" | "ranged" | "tech"
 }
 ```
 
@@ -233,6 +234,16 @@ IEffectSaveData: {
 `stat` (required): The attribute used for the saving throw. This must be one of `hull`, `agi`, `sys`, or `eng`.
 
 `aoe` (optional): If the effect is applied to an area of effect, this defines the area. This can be a string (e.g. "burst 2", "cone 3") or `true` to indicate an unspecified area of effect. If omitted or `false`, the save applies to a single target. A truthy value here will cause COMP/CON to display a multiple target selection UI within the Active Effect modal.
+
+### attack
+
+Like `save`, but populates an alternate attack UI. Value may be one of:
+ - `melee` (1d20 + grit +- accuracy vs. target evasion) 
+ - `ranged` (1d20 + grit +- accuracy - engaged - cover vs. target evasion)
+ - `tech` (1d20 + tech vs e-def). 
+
+if `save` and `attack` are both present on an active effect, `save` takes precedence. 
+
 
 # Examples
 
