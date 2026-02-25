@@ -93,7 +93,7 @@ If `v3` is true, this LCP is marked as compatible with COMP/CON v3. If omitted o
 
 ### changelog
 Change log of the following format:
-```json
+```ts
   {
     "version": string,
     "date": string,
