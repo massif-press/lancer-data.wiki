@@ -16,7 +16,7 @@ A file named `lcp_manifest.json` which contains LCP metadata. This file is **req
   "website"?: string,
   "dependencies"?: LcpDependency[]
   "v3"?: boolean,
-  "changelog"?: ChangelogItem[]
+  "version_history"?: ChangelogItem[]
 }
 ```
 
@@ -104,4 +104,4 @@ Change log of the following format:
 
 `date` must be a string of `YYYY-MM-DD`
 
-`changes` is an array of strings to detail changes. These will be rendered as an unordered list in the app.
+`version_history` is an array of strings to detail changes. These will be rendered as an unordered list in the app.
