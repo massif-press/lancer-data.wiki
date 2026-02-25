@@ -33,7 +33,9 @@ active_effect: {
   "remove_special"?: string[],
   "add_other"?: IOtherEffectData[],
   "save"?: IEffectSaveData,
-  "attack"?: "melee" | "ranged" | "tech"
+  "attack"?: "melee" | "ranged" | "tech",
+  "pilot"?: boolean,
+  "mech"?: boolean
 }
 ```
 
@@ -243,6 +245,14 @@ Like `save`, but populates an alternate attack UI. Value may be one of:
  - `tech` (1d20 + tech vs e-def). 
 
 if `save` and `attack` are both present on an active effect, `save` takes precedence. 
+
+### pilot
+
+Limits this active effect to Pilots only -- these effects will only populate UI if the active mode selection is on the pilot and not their active mech. This is automatically set to `true` for Pilot Weapons, Pilot Gear, and Pilot Armor. 
+
+### mech
+
+Like `pilot`, this is automatically set to true for everything that isn't a piece of pilot equipment. `mech` can be used to override this, for creating pilot equipment that populates mech-level active effects
 
 
 # Examples
