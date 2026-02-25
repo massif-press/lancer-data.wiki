@@ -15,7 +15,8 @@ A file named `lcp_manifest.json` which contains LCP metadata. This file is **req
   "image_url"?: string,
   "website"?: string,
   "dependencies"?: LcpDependency[]
-  "v3"?: boolean
+  "v3"?: boolean,
+  "changelog"?: ChangelogItem[]
 }
 ```
 
@@ -89,3 +90,18 @@ The `link` field is optional, and if provided will be displayed in the Content P
 ### v3
 
 If `v3` is true, this LCP is marked as compatible with COMP/CON v3. If omitted or false, the LCP is considered compatible only with COMP/CON v2. This field is optional, but strongly recommended for all new LCPs. This will not prevent any loading or functionality, but v3-compatible LCPs will be highlighted in the Content Pack Manager and Active Mode UI.
+
+### changelog
+Change log of the following format:
+```json
+  {
+    "version": string,
+    "date": string,
+    "changes": string[]
+  }
+```
+`version` must be a semver string of type `x.y.z`
+
+`date` must be a string of `YYYY-MM-DD`
+
+`changes` is an array of strings to detail changes. These will be rendered as an unordered list in the app.
