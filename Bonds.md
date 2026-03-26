@@ -2,6 +2,8 @@
 
 Bonds are special narrative PC rules introduced in the Karrakin Trade Baronies supplement. Bond UI will not be shown unless the Karrakin Trade Baronies LCP is installed and activated.
 
+If KTB is installed, additional bonds and extra/standalone bond powers can be added by other content packs. Extra bond powers can be added via a `bond_powers.json` file, described below
+
 ### Definition
 
 `bonds.json`
@@ -16,6 +18,17 @@ IBondData: {
   "powers": IBondPowerData[]
 }
 ```
+
+#### Extra Bond Powers
+`bond_powers.json`
+
+```ts 
+[
+ ...IBondPowerData[]
+]
+```
+
+These follow the same format as the [powers](#powers) section described below, but require an additional `origin` field that much **match exactly** a Bond ID. Extra powers not assigned to a Bond will not be selectable by the user and unassociated/universal powers are not a planned feature at this time.
 
 ## Required Fields
 
@@ -62,6 +75,7 @@ IBondPowerData: {
   "prerequisite"?: string,
   "veteran"?: boolean,
   "master"?: boolean
+  "origin"?: string,
   }
 ```
 
@@ -88,3 +102,7 @@ Rules text for the bond power. HTML syntax is allowed.
 #### master
 
 (Optional) If `true`, this bond power is only available to PCs at Master status.
+
+#### origin
+
+See [Extra Bond Powers](#Extra-Bond-Powers). This field can be omitted unless powers are defined outside of Bond parents in a `bond_powers.json` file
