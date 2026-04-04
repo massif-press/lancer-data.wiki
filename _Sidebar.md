@@ -50,6 +50,8 @@
 - [Tables (tables.json)](https://github.com/massif-press/lancer-data/wiki/tables)
 - [Lists (lists.json)](https://github.com/massif-press/lancer-data/wiki/lists)
 - [Tags (tags.json)](https://github.com/massif-press/lancer-data/wiki/tags)
+- [Custom Stat Data (custom_stats.json)](https://github.com/massif-press/lancer-data/wiki/custom-stats)
+- [Custom Bonus Data (bonus_dictionary.json)](https://github.com/massif-press/lancer-data/wiki/custom-bonuses)
 
 ---
 
