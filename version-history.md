@@ -1,3 +1,7 @@
+# 04/04/2026
+- Added [Custom Stat Data (custom_stats.json)](https://github.com/massif-press/lancer-data/wiki/custom-stats)
+- Updated [Mech Weapon Mods (mods.json)](https://github.com/massif-press/lancer-data/wiki/weapon-mods) to reflect v3 parsing of `allowed_*` and deprecation of `restricted_*`
+
 # 02/25/2026
 - Added v3-specific fields to [LCP Manifest](https://github.com/massif-press/lancer-data/wiki/manifest)
 - Add `pilot` and `mech` flags to [Active Effects](https://github.com/massif-press/lancer-data/wiki/Active-Effects)
