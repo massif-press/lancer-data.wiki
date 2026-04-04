@@ -17,11 +17,11 @@ IWeaponModData: ISystemData & {
   "on_crit"?: EffectObject,
   "allowed_types"?: WeaponType[],
   "allowed_sizes"?: WeaponSize[],
-  "restricted_types"?: WeaponType[],
-  "restricted_sizes"?: WeaponSize[],
-  "added_tags"?: ITagData[]
-  "added_damage"?: IDamageData[]
-  "added_range"?: IRangeData[]
+  "added_tags"?: ITagData[],
+  "added_damage"?: IDamageData[],
+  "added_range"?: IRangeData[],
+  "restricted_types"?: WeaponType[], // deprecated
+  "restricted_sizes"?: WeaponSize[], // deprecated
 }
 ```
 
@@ -45,19 +45,11 @@ An effect that triggers when an attack made with the parent weapon scores a crit
 
 ### allowed_types
 
-Weapon types the mod **can** be applied to. Overrides `restricted_types`. If this field is omitted, the mod will be allowed on all weapon types. This field is an array of `WeaponType` values, one of `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`.
+Weapon types the mod **can** be applied to. If this field is omitted, the mod will be allowed on all weapon types. This field is an array of `WeaponType` values, one of `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`.
 
 ### allowed_sizes
 
-Weapon sizes (mount requirement) the mod **can** be applied to. Overrides `restricted_sizes`. If this field is omitted, the mod will be allowed on all weapon sizes. This field is an array of `WeaponSize` values, one of `"Main" | "Heavy" | "Aux" | "Superheavy"`
-
-### restricted_types
-
-Weapon types the mod **cannot** be applied to. If this field is omitted, the mod will be allowed on all weapon types. This field is an array of `WeaponType` values, one of `"Rifle" | "Cannon" | "Launcher" | "CQB" | "Nexus" | "Melee"`
-
-### restricted_sizes
-
-Weapon sizes (mount requirement) the mod **cannot** be applied to. If this field is omitted, the mod will be allowed on all weapon sizes. This field is an array of `WeaponSize` values, one of `"Main" | "Heavy" | "Aux" | "Superheavy"`
+Weapon sizes (mount requirement) the mod **can** be applied to. If this field is omitted, the mod will be allowed on all weapon sizes. This field is an array of `WeaponSize` values, one of `"Main" | "Heavy" | "Aux" | "Superheavy"`
 
 ### added_tags
 
@@ -94,6 +86,18 @@ or
 Parent Weapon: `Range 5`
 Mod Added Range: `Threat 2`
 Result: `Range 5, Threat 2`
+
+### restricted_types (deprecated)
+
+Weapon types the mod **cannot** be applied to. This is kept to preserve v2 LCP functionality but is discouraged for new work. C/C transforms this into an `allowed_*` array internally. 
+
+Overrides `restricted_sizes`. 
+
+### restricted_sizes (deprecated)
+
+Weapon sizes (mount requirement) the mod **cannot** be applied to. This is kept to preserve v2 LCP functionality but is discouraged for new work. C/C transforms this into an `allowed_*` array internally. 
+
+Overrides `restricted_types`. 
 
 ## Example
 
