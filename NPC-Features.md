@@ -107,11 +107,11 @@ See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
 
 ### synergies
 
-See [ItemSynergyData](https://github.com/massif-press/lancer-data/wiki/isynergydata)
+See [ItemSynergyData](https://github.com/massif-press/lancer-data/wiki/synergies)
 
 ### deployables
 
-See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideployabledata)
+See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/deployables)
 
 NPCs will **not** use the following properties:
 
@@ -222,16 +222,16 @@ The number of attacks per feature use this item is allowed to take. May be a sin
 
 ### on_attack
 
-Effect applied on item attack action. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/Effect-Objects)
+Effect applied on item attack action. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
 
 ### on_hit
 
-Effect applied on successful item hit. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/Effect-Objects)
+Effect applied on successful item hit. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
 
 ### on_crit
 
-Effect applied on item crit. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/Effect-Objects)
+Effect applied on item crit. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
 
 ### on_miss
 
-Effect applied on item miss. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/Effect-Objects)
+Effect applied on item miss. See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
