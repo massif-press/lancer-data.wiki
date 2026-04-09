@@ -1,6 +1,6 @@
 ## Overview
 
-NPC Features are broken into [Reactions](#reaction), [Weapons](#weapon), [Systems](#system), [Tech](#tech), and [Traits](#trait). They can either be included in a library file called `npc_features` structured like so:
+NPC Features are broken into [Reactions](#reaction), [Weapons](#weapon), [Systems](#systems), [Tech](#tech), and [Traits](#npc-traits). They can either be included in a library file called `npc_features` structured like so:
 
 `npc_features.json`
 
@@ -130,11 +130,11 @@ Additionally, for any Deployable stat integer (`armor`, `evasion`, `hp`, etc), N
 
 # Systems
 
-Systems are structurally identical to [Traits](#traits) but are set and organized separately in the COMP/CON UI. To designate a Trait as a System, the `type` tag must equal `system` (case-sensitive)
+Systems are structurally identical to [Traits](#npc-traits) but are set and organized separately in the COMP/CON UI. To designate a Trait as a System, the `type` tag must equal `system` (case-sensitive)
 
 # Reaction
 
-NPC Reaction Features have the `type` of `"reaction"` (case-sensitive) and all of the fields of [Traits](#traits), and also take the following additional fields:
+NPC Reaction Features have the `type` of `"reaction"` (case-sensitive) and all of the fields of [Traits](#npc-traits), and also take the following additional fields:
 
 ```js
 {
@@ -146,7 +146,7 @@ NPC Reaction Features have the `type` of `"reaction"` (case-sensitive) and all o
 
 # Tech
 
-NPC Tech Features have the `type` of `"tech"` (case-sensitive) and all of the fields of [Traits](#traits), and also take the following additional fields:
+NPC Tech Features have the `type` of `"tech"` (case-sensitive) and all of the fields of [Traits](#npc-traits), and also take the following additional fields:
 
 ```js
 {
@@ -169,7 +169,7 @@ NPC Tech Features have the `type` of `"tech"` (case-sensitive) and all of the fi
 
 # Weapon
 
-NPC Weapon Features have the `type` of `"weapon"` (case-sensitive) and all of the fields of [Traits](#traits), and also take the following additional fields:
+NPC Weapon Features have the `type` of `"weapon"` (case-sensitive) and all of the fields of [Traits](#npc-traits), and also take the following additional fields:
 
 ```js
 {
