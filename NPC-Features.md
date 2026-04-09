@@ -88,7 +88,7 @@ See [Tags](https://github.com/massif-press/lancer-data/wiki/tags)
 
 ### actions
 
-See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondata)
+See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/actions)
 
 NPCs will not use the following properties:
 
