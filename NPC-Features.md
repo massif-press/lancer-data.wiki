@@ -20,7 +20,8 @@ or in collection style, which must be included alongside an NPC Class or Templat
 INpcFeatureData: {
   "id": string;
   "name": string | EffectObject;
-  "type": "reaction" | "system" | "tech" | "weapon" | "trait",
+  "type": "reaction" | "system" | "tech" | "weapon" | "trait";
+  "origin"?: string;
   "base"?: boolean;
   "deprecated"?: boolean;
   "effect"?: string;
@@ -55,6 +56,12 @@ Sets which type of feature this item is and what additional fields it will have 
 Case-sensitive, defaults to 'trait'
 
 ## Optional Fields
+
+### origin
+
+The `id` of the NPC Class or Template from which this feature originates. If the feature is from an origin that resides in a [Library structure](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates#library) and does NOT include the feature under its `base_features` or `optional_features`, the `origin` field will allow the feature to populate the origin's features. This field is unnecessary if the feature is part of a [Collection structure](https://github.com/massif-press/lancer-data/wiki/npc-classes-and-templates#collection) or if the origin includes the feature in its `base_features` or `optional_features`.
+
+If the field is omitted, the LCP will still load successfully, but will not be tied to the correct origin in the specific scenario above.
 
 ### base
 
