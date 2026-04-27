@@ -36,6 +36,10 @@ active_effect: {
   "attack"?: "melee" | "ranged" | "tech",
   "pilot"?: boolean,
   "mech"?: boolean
+  "accuracy"?: number
+  "tech_accuracy"?: number
+  "attack_bonus"?: number
+  "tech_attack_bonus"?: number
 }
 ```
 
@@ -254,6 +258,21 @@ Limits this active effect to Pilots only -- these effects will only populate UI 
 
 Like `pilot`, this is automatically set to true for everything that isn't a piece of pilot equipment. `mech` can be used to override this, for creating pilot equipment that populates mech-level active effects
 
+### accuracy
+
+Adds accuracy (or difficulty, if negative) dice if `attack` equals `ranged` or `melee`
+
+### tech_accuracy
+
+Adds accuracy (or difficulty, if negative) dice if `attack` equals `tech`
+
+### attack_bonus
+
+Adds flat attack bonus if `attack` equals `ranged` or `melee`
+
+### tech_attack_bonus
+
+Adds flat attack bonus if `attack` equals `tech`
 
 # Examples
 
