@@ -37,9 +37,7 @@ active_effect: {
   "pilot"?: boolean,
   "mech"?: boolean
   "accuracy"?: number
-  "tech_accuracy"?: number
   "attack_bonus"?: number
-  "tech_attack_bonus"?: number
 }
 ```
 
@@ -262,17 +260,9 @@ Like `pilot`, this is automatically set to true for everything that isn't a piec
 
 Adds accuracy (or difficulty, if negative) dice if `attack` equals `ranged` or `melee`
 
-### tech_accuracy
-
-Adds accuracy (or difficulty, if negative) dice if `attack` equals `tech`
-
 ### attack_bonus
 
 Adds flat attack bonus if `attack` equals `ranged` or `melee`
-
-### tech_attack_bonus
-
-Adds flat attack bonus if `attack` equals `tech`
 
 # Examples
 
