@@ -1,5 +1,5 @@
 ## 04/27/2026
-- Added `accuracy`, `attack_bonus`, `tech_accuracy`, and `tech_attack_bonus` to [[Active Effects]]
+- Added `accuracy` and `attack_bonus` to [[Active Effects]]
 
 ## 04/04/2026
 - Added [Custom Stat Data (custom_stats.json)](https://github.com/massif-press/lancer-data/wiki/custom-stats)
