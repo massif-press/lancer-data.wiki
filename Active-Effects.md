@@ -25,8 +25,8 @@ active_effect: {
   "frequency"?: string,
   "duration"?: EffectDuration,
   "bonus_damage"?: string,
-  "damage"?: IDamageData,
-  "range"?: IRangeData,
+  "damage"?: IDamageData[],
+  "range"?: IRangeData[],
   "add_status"?: IStatusEffectData[],
   "add_resist"?: IResistanceData[],
   "add_special"?: ISpecialStatusData[],
@@ -106,13 +106,13 @@ A dice string of the form `XdY+Z` or `XdY` or `Z`, where:
 
 ### damage
 
-An [IDamageData](https://github.com/massif-press/lancer-data/wiki/damage#IDamageData) object that defines damage dealt by the effect. This should only be used to represent damage that is dealt by the effect itself, not damage modified by the effect or damage from its origin item or action.
+An array of [IDamageData](https://github.com/massif-press/lancer-data/wiki/damage#IDamageData) objects that defines damage dealt by the effect. This should only be used to represent damage that is dealt by the effect itself, not damage modified by the effect or damage from its origin item or action.
 
 Including a `damage` object here will cause COMP/CON to display a "deal damage" interface within the Active Effect modal.
 
 ### range
 
-An [IRangeData](https://github.com/massif-press/lancer-data/wiki/range#IRangeData) object that defines the range of the effect. This should only be used to represent range of the effect itself, not range modified by the effect or range from its origin item or action.
+An array of [IRangeData](https://github.com/massif-press/lancer-data/wiki/range#IRangeData) objects that defines the range of the effect. This should only be used to represent range of the effect itself, not range modified by the effect or range from its origin item or action.
 
 **NB:** At the time of this writing this is not used in COMP/CON but exists in data to furnish VTT requirements
 
