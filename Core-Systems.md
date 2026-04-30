@@ -7,7 +7,7 @@ Core Systems define the unique CORE Power ability granted to a Frame. Each Frame
 ```ts
 ICoreSystemData: {
   "name": string,
-  "description": string,
+  "description?": string,
   "active_name": string,
   "active_effect": string,
   "activation": ActivationType,
@@ -38,7 +38,7 @@ The name of the CORE System.
 
 ### description
 
-Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
+Flavor text for Compendium and expanded item cards. HTML syntax is allowed. (optional but recommended)
 
 ### active_name
 
