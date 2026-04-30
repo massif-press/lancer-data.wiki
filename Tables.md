@@ -9,7 +9,7 @@
 ```ts
 IRollableTableData: {
   "id": string,
-  "name": string,
+  "title": string,
   "description": string,
   "die": number,
   "results": IRollableTableResultData[]
@@ -23,7 +23,7 @@ IRollableTableData: {
 
 Internal identifier. This must be globally unique. See [Item ID Guidelines](https://github.com/massif-press/lancer-data/wiki/item-ids) for more information.
 
-### name
+### title
 
 The display name of the table.
 
