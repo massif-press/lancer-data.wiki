@@ -28,7 +28,7 @@ Systems are installed into the Systems block of Mechs and represent any mech equ
     "counters"?: ICounterData[],
     "integrated"?: string[]
     "special_equipment"?: string[]
-    "active_effects"?: IEffectObject[]
+    "active_effects"?: IActiveEffects[]
   },
 ```
 

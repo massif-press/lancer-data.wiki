@@ -16,7 +16,7 @@ ICoreBonusData: {
   "effect": string,
   "description": string,
   "mounted_effect"?: string,
-  "active_effects"?: IEffectObject[],
+  "active_effects"?: IActiveEffects[],
   "actions"?: IActionData[],
   "bonuses"?: IBonusData[]
   "synergies"?: ISynergyData[]

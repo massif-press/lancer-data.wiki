@@ -19,7 +19,7 @@ or in collection style, which must be included alongside an NPC Class or Templat
 ```ts
 INpcFeatureData: {
   "id": string;
-  "name": string | EffectObject;
+  "name": string;
   "type": "reaction" | "system" | "tech" | "weapon" | "trait";
   "origin"?: string;
   "base"?: boolean;
@@ -33,7 +33,7 @@ INpcFeatureData: {
   "bonuses"?: IBonusData[];
   "synergies"?: ISynergyData[];
   "deployables"?: IDeployableData[];
-  "active_effects"?: IEffectObject[];
+  "active_effects"?: IActiveEffects[];
 }
 ```
 
@@ -188,10 +188,10 @@ NPC Weapon Features have the `type` of `"weapon"` (case-sensitive) and all of th
   attacks: number | number[],
   attack_bonus?: number[],
   accuracy?: number[],
-  on_attack?: EffectObject,
-  on_hit?: EffectObject,
-  on_crit?: EffectObject,
-  on_miss?: EffectObject,
+  on_attack?: ActiveEffect,
+  on_hit?: ActiveEffect,
+  on_crit?: ActiveEffect,
+  on_miss?: ActiveEffect,
 }
 ```
 

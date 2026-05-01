@@ -18,7 +18,7 @@ IPilotGearData: {
   "name": string,
   "type": "Weapon",
   "description"?: string,
-  "effect"?: EffectObject | string,
+  "effect"?: string,
   "range"?: IRangeData[],
   "damage"?: IDamageData[],
   "tags"?: ITagData[],
@@ -27,7 +27,7 @@ IPilotGearData: {
   "synergies"?: ISynergyData[],
   "deployables"?: IDeployableData[],
   "counters"?: ICounterData[]
-  "active_effects"?: IEffectObject[],
+  "active_effects"?: IActiveEffects[],
 },
 ```
 
@@ -53,7 +53,7 @@ Flavor text for Compendium and expanded item cards. HTML syntax is allowed.
 
 ### effect
 
-This may be an [EffectObject](https://github.com/massif-press/lancer-data/wiki/effect-object) or string (HTML allowed).
+A rules string (HTML allowed).
 
 ### range
 

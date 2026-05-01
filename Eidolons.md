@@ -17,7 +17,7 @@ Eidolon layers are collected in an `eidolon_layers.json`, consisting of an array
   "rules": string;
   "features"?: INpcFeatureData[];
   "shards"?: IEidolonShardData;
-  "active_effects"?: IEffectObject[];
+  "active_effects"?: IActiveEffects[];
 }
 ```
 

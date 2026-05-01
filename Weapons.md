@@ -29,12 +29,12 @@ Weapons are essentially mounted systems that furnish the "Skirmish" and "Barrage
   "tags"?: ITagData[],
   "sp"?: number,
   "description": string,
-  "effect"?: string | EffectObject,
-  "on_attack"?: string | EffectObject,
-  "on_hit"?: string | EffectObject,
-  "on_crit"?: string | EffectObject,
-  "on_miss"?: string | EffectObject,
-  "active_effects"?: IEffectObject[],
+  "effect"?: string | ActiveEffect,
+  "on_attack"?: string | ActiveEffect,
+  "on_hit"?: string | ActiveEffect,
+  "on_crit"?: string | ActiveEffect,
+  "on_miss"?: string | ActiveEffect,
+  "active_effects"?: IActiveEffects[],
   "actions"?: IActionData[],
   "bonuses"?: IBonusData[]
   "no_bonus"?: boolean
@@ -166,23 +166,23 @@ System Point cost of the item. Must be an integer. Defaults to `0`.
 
 ### effect
 
-This may be an [EffectObject](#) or string (HTML syntax is allowed).
+A rules string (HTML syntax is allowed).
 
 ### on_attack
 
-Rules or effects that apply if the player makes an attack action with this weapon. Applies prior to any Hit or Damage rolls/calculations. This is used for things like "on attack" effects, or other effects that are triggered when the weapon is used. This may be an [EffectObject](#) or string (HTML syntax is allowed).
+Rules or effects that apply if the player makes an attack action with this weapon. Applies prior to any Hit or Damage rolls/calculations. This is used for things like "on attack" effects, or other effects that are triggered when the weapon is used. This may be an [[ActiveEffect]] or string (HTML syntax is allowed).
 
 ### on_hit
 
-Rules or effects that apply if the player makes a successful attack with this weapon. Applies **after** any Hit rolls but **before** Damage rolls/calculations. This is used for things like "on hit" effects, or other effects that are triggered when the weapon successfully hits. This may be an [EffectObject](#) or string (HTML syntax is allowed).
+Rules or effects that apply if the player makes a successful attack with this weapon. Applies **after** any Hit rolls but **before** Damage rolls/calculations. This is used for things like "on hit" effects, or other effects that are triggered when the weapon successfully hits. This may be an [[ActiveEffect]] or string (HTML syntax is allowed).
 
 ### on_crit
 
-Rules or effects that apply if the player makes a critical hit with this weapon. These apply **only** on critical hit attack rolls. This is used for things like "on crit" effects, or other effects that are triggered when the weapon successfully crits. This may be an [EffectObject](#) or string (HTML syntax is allowed).
+Rules or effects that apply if the player makes a critical hit with this weapon. These apply **only** on critical hit attack rolls. This is used for things like "on crit" effects, or other effects that are triggered when the weapon successfully crits. This may be an [[ActiveEffect]] or string (HTML syntax is allowed).
 
 ### on_miss
 
-Rules or effects that apply if the player makes a miss with this weapon. Applies **after** any Hit rolls but **before** Damage rolls/calculations (such as Reliable). This is used for things like "on miss" effects, or other effects that are triggered when the weapon successfully misses. This may be an [EffectObject](#) or string (HTML syntax is allowed).
+Rules or effects that apply if the player makes a miss with this weapon. Applies **after** any Hit rolls but **before** Damage rolls/calculations (such as Reliable). This is used for things like "on miss" effects, or other effects that are triggered when the weapon successfully misses. This may be an [[ActiveEffect]] or string (HTML syntax is allowed).
 
 ### active_effects
 
@@ -246,11 +246,11 @@ For a weapon with multiple profiles, the default profile will be the **first** (
   "skirmish"?: boolean,
   "barrage"?: boolean,
   "cost"?: number,
-  "on_miss"?: string | EffectObject,
-  "on_attack"?: string | EffectObject,
-  "on_hit"?: string | EffectObject,
-  "on_crit"?: string | EffectObject,
-  "active_effects"?: IEffectObject[],
+  "on_miss"?: string | ActiveEffect,
+  "on_attack"?: string | ActiveEffect,
+  "on_hit"?: string | ActiveEffect,
+  "on_crit"?: string | ActiveEffect,
+  "active_effects"?: IActiveEffects[],
   "damage"?: IDamageData[],
   "range"?: IRangeData[],
   "actions"?: IActionData[],

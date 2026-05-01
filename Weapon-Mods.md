@@ -11,10 +11,10 @@ Mods inherit all of the required and optional [System](https://github.com/massif
 ```ts
 IWeaponModData: ISystemData & {
   ..., // system fields
-  "on_miss"?: EffectObject,
-  "on_attack"?: EffectObject,
-  "on_hit"?: EffectObject,
-  "on_crit"?: EffectObject,
+  "on_miss"?: ActiveEffect,
+  "on_attack"?: ActiveEffect,
+  "on_hit"?: ActiveEffect,
+  "on_crit"?: ActiveEffect,
   "allowed_types"?: WeaponType[],
   "allowed_sizes"?: WeaponSize[],
   "added_tags"?: ITagData[],
@@ -89,15 +89,15 @@ Result: `Range 5, Threat 2`
 
 ### restricted_types (deprecated)
 
-Weapon types the mod **cannot** be applied to. This is kept to preserve v2 LCP functionality but is discouraged for new work. C/C transforms this into an `allowed_*` array internally. 
+Weapon types the mod **cannot** be applied to. This is kept to preserve v2 LCP functionality but is discouraged for new work. C/C transforms this into an `allowed_*` array internally.
 
-Overrides `restricted_sizes`. 
+Overrides `restricted_sizes`.
 
 ### restricted_sizes (deprecated)
 
-Weapon sizes (mount requirement) the mod **cannot** be applied to. This is kept to preserve v2 LCP functionality but is discouraged for new work. C/C transforms this into an `allowed_*` array internally. 
+Weapon sizes (mount requirement) the mod **cannot** be applied to. This is kept to preserve v2 LCP functionality but is discouraged for new work. C/C transforms this into an `allowed_*` array internally.
 
-Overrides `restricted_types`. 
+Overrides `restricted_types`.
 
 ## Example
 

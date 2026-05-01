@@ -16,7 +16,7 @@ IRankData: {
   "counters"?: ICounterData[],
   "integrated"?: string[],
   "special_equipment"?: string[]
-  "active_effects"?: IEffectObject[],
+  "active_effects"?: IActiveEffects[],
 }
 ```
 

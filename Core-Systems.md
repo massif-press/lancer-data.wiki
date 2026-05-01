@@ -13,7 +13,7 @@ ICoreSystemData: {
   "activation": ActivationType,
   "deactivation"?: ActivationType,
   "use"?: 'Round' | 'Next Round' | 'Scene' | 'Encounter' | 'Mission',
-  "active_effects"?: IEffectObject[],
+  "active_effects"?: IActiveEffects[],
   "active_actions"?: IActionData[],
   "active_bonuses"?: IBonusData[],
   "active_synergies"?: ISynergyData[],

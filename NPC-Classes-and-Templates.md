@@ -85,7 +85,7 @@ Collection imports **can** take these properties as well, in order to pull featu
  "optionalClassMin"?: number,
  "optionalClassMax"?: number,
  "optionalClassPerTier"?: number
- "active_effects"?: IEffectObject[];
+ "active_effects"?: IActiveEffects[];
 },
 ```
 
@@ -158,7 +158,7 @@ An array of Effect Objects scoped to the NPC. See [Effect Objects](https://githu
   "optionalClassMax"?: number;
   "optionalClassPerTier"?: number;
   "caveat"?: string;
-  "active_effects"?: IEffectObject[];
+  "active_effects"?: IActiveEffects[];
 },
 ```
 
