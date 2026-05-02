@@ -127,7 +127,7 @@ The ID of the frame for which this item is a variant. This is **only** required 
 
 This may also be the `name` of the target frame, for compatibility with older data files, but using the `id` is preferred.
 
-### img_url
+### image_url
 
 A remotely hosted image URL for default frame artwork.
 
