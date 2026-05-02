@@ -42,37 +42,37 @@ Defaults to `false`
 
 ### actions
 
-See [ItemActionData](https://github.com/massif-press/lancer-data/wiki/iactiondata)
+See [[Actions]]
 
 ### bonuses
 
-See [ItemBonusData](https://github.com/massif-press/lancer-data/wiki/Bonuses)
+See [[Bonuses]]
 
 ### synergies
 
-See [ItemSynergyData](https://github.com/massif-press/lancer-data/wiki/isynergydata)
+See [[Synergies]]
 
 ### deployables
 
-See [ItemDeployableData](https://github.com/massif-press/lancer-data/wiki/ideployabledata)
+See [[Deployables]]
 
 ### counters
 
-See [ItemCounterData](https://github.com/massif-press/lancer-data/wiki/icounterdata)
+See [[Counters]]
 
 ### integrated
 
-See [ItemIntegratedData](https://github.com/massif-press/lancer-data/wiki/integrated)
+See [[Core-Bonuses#integrated]]
 
 ### special_equipment
 
-See [ItemSpecialEquipmentData](https://github.com/massif-press/lancer-data/wiki/specialequipment)
+See [[Core-Bonuses#special_equipment]]
 
 ### active_effects
 
-See [Effect Objects](https://github.com/massif-press/lancer-data/wiki/active-effects)
+See [[Active-Effects]]
 
-# Example
+## Example
 
 from [lancer-data/lib/talents.json](https://github.com/massif-press/lancer-data/blob/master/lib/talents.json)
 
