@@ -6,6 +6,8 @@ A beta branch is available under the `@beta` tag. Beta-tagged data is in use at 
 
 # Recent Updates
 
+See [[Version History]]
+
 ## v2 to v3 updates
 
 C/C v3 is backwards compatible with v2 data, however v3 expands several item types. The following additions have been made:
