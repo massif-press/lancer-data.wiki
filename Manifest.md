@@ -102,6 +102,6 @@ Change log of the following format:
 ```
 `version` must be a semver string of type `x.y.z`
 
-`date` must be a string of `YYYY-MM-DD`
+`date` must be an ISO string of `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SSZ`
 
 `version_history` is an array of strings to detail changes. These will be rendered as an unordered list in the app.
