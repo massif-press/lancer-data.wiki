@@ -127,9 +127,17 @@ NPC bonus values can be a single value or an array of three values, one per tier
 | `thrown`                  | Add Thrown to weapons                        | integer    | All      |
 | `threat`                  | Add Threat to weapons                        | integer    | All      |
 | `hull`                    | Hull checks and saves                        | integer    | All      |
-| `agi`                     | Agility checks and saves                     | integer    | All      |
-| `eng`                     | Engineering checks and saves                 | integer    | All      |
-| `sys`                     | Systems checks and saves                     | integer    | All      |
+| `agility`                     | Agility checks and saves                     | integer    | All      |
+| `engineering`                     | Engineering checks and saves                 | integer    | All      |
+| `systems`                     | Systems checks and saves                     | integer    | All      |
+| `hull_check`                    | Hull checks                      | integer    | All      |
+| `agility_check`                     | Agility checks                     | integer    | All      |
+| `engineering_check`                     | Engineering checks                | integer    | All      |
+| `systems_check`                     | Systems checks                     | integer    | All      |
+| `hull_save`                    | Hull saves                        | integer    | All      |
+| `agility_save`                     | Agility saves                     | integer    | All      |
+| `engineering_save`                     | Engineering saves                 | integer    | All      |
+| `systems_save`                     | Systems saves                     | integer    | All      |
 | `deployable_hp`           | Add HP to all deployed Deployables           | integer    | All      |
 | `deployable_size`         | Add size to all deployed Deployables         | integer    | All      |
 | `deployable_charges`      | Add charges to all deployed Deployables      | integer    | All      |
