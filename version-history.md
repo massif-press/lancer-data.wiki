@@ -1,6 +1,6 @@
 ## 05/04/2026
 
-- Added [[LPC Language Patches]]
+- Added [[LCP Language Patches]]
 
 ## 05/04/2026
 
