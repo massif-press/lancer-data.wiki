@@ -6,7 +6,8 @@ installs it in COMP/CON's content manager (**Content Packs > Install .LCP File**
 `.llp`), and its translations apply whenever that language is selected.
 
 This is separate from the core book translations in this repo, which ship bundled with the app. 
-A `.llp` is the runtime installable content outside the app bundle.
+A `.llp` file is the runtime installable content outside the app bundle, a renamed `.json` file structured as
+described below.
 
 ## Structure
 
