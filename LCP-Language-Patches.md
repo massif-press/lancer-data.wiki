@@ -95,4 +95,4 @@ node scripts/build-llp.mjs bundle mypack.lcp mypack.fr.llp mypack.de.llp
 ```
 
 When a user installs that `.lcp`, COMP/CON auto-detects the bundled patches and stages them alongside
-the pack. They can unstage any before installing.
+the pack.
