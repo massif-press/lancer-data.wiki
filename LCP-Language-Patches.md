@@ -81,7 +81,7 @@ node scripts/build-llp.mjs pack content/lancer-data/zh_Hans.json --target lancer
 
 ## App locale codes
 
-Use these in `lang` (hand-authored patches must use the short code, not a Weblate subtag):
+Use these in `lang` (patches must use the short code, not a Weblate subtag):
 
 `en` `es` `de` `fr` `it` `ru` `ja` `ko` `zh` `ar` `pt` `hi`
 
