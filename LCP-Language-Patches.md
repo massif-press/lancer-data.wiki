@@ -39,7 +39,8 @@ Keys are `<item id>.<field>` (dot notation for nested items). The id is the raw 
 the LCP's JSON (e.g. `mf_gilgamesh`), not the `item_prefix`.
 
 Items must have an explicit `id` in the LCP JSON to be translatable. Items that rely on the app
-generating an id for them are skipped by the extractor and cannot be patched.
+generating an id for them are skipped by the extractor and cannot be patched. A patch cannot supply translations
+for eg. Core Book damage types.
 
 Only fields the app actually renders through its content resolver can be translated. Rather than guess
 them, generate the exact key set from the LCP itself (see below). The translatable fields are `name`,
