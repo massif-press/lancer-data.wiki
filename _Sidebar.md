@@ -2,6 +2,8 @@
 
 [Version History](https://github.com/massif-press/lancer-data/wiki/version-history)
 
+[LCP Language Patches](https://github.com/massif-press/lancer-data/wiki/llp)
+
 <details open>
 <summary>Pilot Data</summary>
 
