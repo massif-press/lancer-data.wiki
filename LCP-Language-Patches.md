@@ -1,6 +1,6 @@
-# LCP Language Patches (`.llp`)
+# LCP Language Patches 
 
-A **language patch** localizes the content of a single LCP (Lancer Content Pack) into one language.
+A language patch **(`.llp` file)** localizes the content of a single LCP (Lancer Content Pack) into one language.
 Anyone can make one for any LCP, official or community, without going through Weblate. A user
 installs it in COMP/CON's content manager (**Content Packs > Install .LCP File**, which also accepts
 `.llp`), and its translations apply whenever that language is selected.
