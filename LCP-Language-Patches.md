@@ -6,7 +6,7 @@ installs it in COMP/CON's content manager (**Content Packs > Install .LCP File**
 `.llp`), and its translations apply whenever that language is selected.
 
 This is separate from the core book translations in this repo, which ship bundled with the app. 
-A `.llp` is the runtime-installable path for content that lives outside the app bundle.
+A `.llp` is the runtime installable content outside the app bundle.
 
 ## Structure
 
@@ -66,7 +66,7 @@ This writes every translatable key with its English source string. Copy the file
 your target code, then translate the values.
 
 **Or, wrap an already-translated flat map** (for example a Weblate `content/<component>/<lang>.json`
-from this repo):
+from the compcon-locales repo):
 
 ```
 node scripts/build-llp.mjs pack content/lancer-data/zh_Hans.json --target lancer-data --lang zh_Hans
@@ -83,8 +83,7 @@ Use these in `lang` (hand-authored patches must use the short code, not a Weblat
 
 ## Translation guidelines
 
-The rules in [CONTRIBUTING.md](./CONTRIBUTING.md) about placeholders, markup (`<br>`, `<b>`, `mdi-`,
-`cc:`), untranslatable brand/manufacturer names, and tone apply to `.llp` values too.
+The rules in compcon-locales [CONTRIBUTING.md](https://github.com/massif-press/compcon-locales/blob/master/CONTRIBUTING.md) about placeholders, markup (`<br>`, `<b>`, `mdi-`, `cc:`), untranslatable brand/manufacturer names, and tone apply to `.llp` values too.
 
 ## LCP/LLP bundling
 
