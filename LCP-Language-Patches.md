@@ -57,8 +57,7 @@ traits, ranks, profiles, deployables, etc. A key not in the generated set will b
 
 ### Directions
 
-> These directions assume you are working from a Massif-style LCP repository locally. If not,
-> replace `scripts/build-llp.js` with wherever you have saved the build script to.
+Save the build script (download via GitHub or save to a blank .mjs file). The directions below assume you are working from a local LCP repository with a `/scripts` utility folder that you have saved the build script to.
 
 **Extract an English base from an unpacked LCP** (a directory with `lib/*.json` or the collection
 JSONs directly):
