@@ -43,7 +43,7 @@ If you are interested in submitting your content package to be included in the c
 
 A working example of custom data can be found [in the Long Rim player data repository](https://github.com/massif-press/long-rim-data). Additionally, all item data for the Core book can be found within this repository.
 
-If you have any additional questions after reading this document, please contact me at @Beeftime#0558 in the `#comp-con-homebrew` channel on [the official LANCER Discord](https://discord.gg/Qu3C4te)
+If you have any additional questions after reading this document, please contact me at @Beeftime#0558 in the `#lcp-tech-support` channel on [the official LANCER Discord](https://discord.gg/Qu3C4te)
 
 ## Adding Content to COMP/CON
 
