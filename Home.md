@@ -56,7 +56,7 @@ An LCP must be a single-level archive. All subdirectories will be ignored. It mu
 A working, but content-less, LCP structure would look like this:
 
 ```
-my homebrew folder
+my-lcp.lcp
 │   lcp_manifest.json
 ```
 
