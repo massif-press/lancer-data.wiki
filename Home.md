@@ -68,7 +68,7 @@ COMP/CON's LANCER data is stored as JSON data that is then parsed on app load to
 
 Content packs must follow the same folder and naming conventions as the `lib` folder in this repo: for example, to add a custom background in my LCP, I must include a `backgrounds.json` that contains a single array with objects containing `id`, `name`, and `description` fields, as described here. LCPs are .zip files with a renamed extension (though C/C will be able to parse .zips), and an update to the LCP authoring tools is underway. LCPs must contain, at minimum, a `lcp_manifest.json` with the fields described below.
 
-If this document is insufficient, please use the core data files in the `lib` folder as reference. If you have a further question or suggestion, please contact me in #comp-con or #comp-con-homebrew in the LANCER Discord.
+If this document is insufficient, please use the core data files in the `lib` folder as reference. If you have a further question or suggestion, please contact me in #comp-con or #lcp-tech-support in the LANCER Discord.
 
 ## JSON
 
@@ -115,7 +115,7 @@ If you'd like to submit your content pack for inclusion within COMP/CON, there a
 - Does not contain any questionable or illegal content, nor any content not owned by the author.
 - Passes a final content and code pass
 
-If these standards are acceptable, please contact me at @Beeftime#0558 in [the official LANCER Discord](https://discord.gg/Qu3C4te), ideally within the #comp-con-homebrew channel.
+If these standards are acceptable, please contact me at @Beeftime#0558 in [the official LANCER Discord](https://discord.gg/Qu3C4te), ideally within the #lcp-tech-support channel.
 
 ## Extending COMP/CON Code
 
@@ -131,4 +131,4 @@ Beyond that, most of the time, issues related to LCPs come from malformed LCP da
 
 Many of these issue can be found and remedied by using the [COMP/CON VSCode extension](https://marketplace.visualstudio.com/items?itemName=compcon.comp-con-content-tools)
 
-Further questions can be answered in the #comp-con-homebrew channel in the LANCER Discord.
+Further questions can be answered in the #lcp-tech-support channel in the LANCER Discord.
