@@ -300,7 +300,7 @@ Any `integer` type bonus can be replaced with one of the following special value
 | `eng`        | HASE Engineering      | yes  | yes     | yes |
 | `size`       | Size                  | yes  | no      | yes |
 | `hp`         | Max HP                | yes  | yes     | yes |
-| `armor`      | Armor                 | yes  | yes (0) | no  |
+| `armor`      | Armor                 | yes  | yes     | no  |
 | `speed`      | Speed                 | yes  | yes     | yes |
 | `evasion`    | Evasion               | yes  | yes     | yes |
 | `edef`       | E-Defense             | yes  | yes     | yes |
