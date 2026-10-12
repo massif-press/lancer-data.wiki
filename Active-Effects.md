@@ -38,6 +38,7 @@ active_effect: {
   "mech"?: boolean
   "accuracy"?: number
   "attack_bonus"?: number
+  "bonuses"?: IBonusData[]
 }
 ```
 
@@ -263,6 +264,21 @@ Adds accuracy (or difficulty, if negative) dice if `attack` equals `ranged` or `
 ### attack_bonus
 
 Adds flat attack bonus if `attack` equals `ranged` or `melee`
+
+### bonuses
+
+An array of [Bonus](https://github.com/massif-press/lancer-data/wiki/bonuses) objects granted by the effect.
+
+- On a CORE system's `active_effects`, the bonuses apply while CORE Power is active.
+- On any other item, the bonuses always apply if the effect has no `condition`. If the effect has `condition` text, only bonuses that have their own `condition` field are applied.
+
+```json
+{
+  "name": "Limit Break",
+  "condition": "Exposed",
+  "bonuses": [{ "id": "range", "val": 5, "range_types": ["Range"], "condition": "{exposed}" }]
+}
+```
 
 # Examples
 
