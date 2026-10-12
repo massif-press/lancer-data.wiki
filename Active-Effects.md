@@ -148,7 +148,7 @@ IResistanceData: {
   "immunity"?: DamageType | StatusType,
   "resistance"?: DamageType,
   "vulnerability"?: DamageType,
-  "target"?: 'self' | 'ally' | 'enemy'
+  "target"?: 'self' | 'ally' | 'enemy' | 'any'
 }
 ```
 
@@ -162,9 +162,11 @@ IResistanceData: {
 - `aoe` (area of effect damage)
 - `all` (all damage types)
 
-`immunity` can also match any Status or Condition ID defined in core data or a loaded LCP `statuses.json`.
+`immunity` can also match any Status or Condition ID defined in core data or a loaded LCP `statuses.json`. An `immunity` that names a Status or Condition prevents the character from gaining that status.
 
-- `target` (optional): Defines the default target selection sorting within the Active Effect modal. This can be `self`, `ally`, or `enemy`. If omitted, defaults to `self`.
+- `target` (optional): Defines the default target selection sorting within the Active Effect modal. This can be `self`, `ally`, `enemy`, or `any`. If omitted, defaults to `any`.
+
+An effect is applied automatically when its owner enters an encounter if every `add_resist` entry has `"target": "self"` and the effect has no `damage`, `add_status`, `add_other`, `add_special`, `attack`, `save` or activation. Use this for traits such as "has Resistance to Kinetic".
 
 Including `add_resist` here will cause COMP/CON to display a "apply resistance" interface within the Active Effect modal.
 
