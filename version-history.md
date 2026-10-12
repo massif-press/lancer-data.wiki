@@ -1,8 +1,19 @@
+## 10/12/2026
+
+- Fixed and clarified field information in [[Bonuses]]
+- Removed `any` Bonus wildcard
+- Added `condition`, `max`, and `detail` optional bonus params
+- Removed `attack_roll` (use `attack`), `agi`, `eng`, `sys` (use `agility`, `engineering`, `systems`) from bonus table
+- Removed unused `mount_damage_type`, `mount_range_type`, `mount_weapon_type` from bonus table
+- Added additional bonus IDs
+- Expanded Special Values table
+- Updated [[Custom Stats]] with additional key guidelines
+
 ## 05/04/2026
 
 - Added [[LCP Language Patches]]
 
-## 05/04/2026
+## 05/02/2026
 
 - Added [[Extra Features]]
 
