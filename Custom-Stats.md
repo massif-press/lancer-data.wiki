@@ -31,6 +31,8 @@ COMP/CON cannot track stat dependencies in LCPs at this time, so all new stats m
 
 Internal identifier. This must be globally unique. See [Item ID Guidelines](https://github.com/massif-press/lancer-data/wiki/item-ids) for more information.
 
+Use letters and digits only. COMP/CON removes spaces, `_` and `-` from stat keys when it reads or writes a stat, but registers a custom stat under the key exactly as written, so a key such as `my_stat` can never receive a bonus.
+
 ### title
 
 The display name of the stat
