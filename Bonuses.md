@@ -311,7 +311,7 @@ Any `integer` type bonus can be replaced with one of the following special value
 | `stress`     | Reactor Stress        | yes  | no      | no  |
 | `repcap`     | Repair Capacity       | yes  | no      | no  |
 | `sp`         | SP                    | yes  | no      | no  |
-| `overshield` | Overshield (always 0) | yes  | no      | no  |
+| `overshield` | Overshield            | yes  | no      | no  |
 
 A value that is not available on the character is dropped from the expression, which usually makes the whole expression evaluate to 0.
 
