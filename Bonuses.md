@@ -89,9 +89,7 @@ If `replace` bonuses of the same ID are also present, their total becomes the ba
 
 The `replace` flag will _replace_ **any integer value** in the target item, pilot, or mech with the total collected `replace` bonus value. Eg. a mech with a base HP of 8 and the following bonuses: +1, +1 and 3 (replace) will result in a mech with a final HP of **5** (8 replaced by 3, then +1 +1).
 
-(The current text says "5 replaced by 3".)
-
-A bonus with both `overwrite` and `replace` sets the final value outright: the base, `overwrite` bonuses, `replace` bonuses and additive bonuses of the same id are all ignored. If several bonuses of the same id carry both flags, the highest one is used. Eg: a base of 8 with +1, 3 (replace), 5 (overwrite) and 2 (overwrite + replace) ends at **2**.
+A bonus with both `overwrite` and `replace` sets the final value: the base, `overwrite` bonuses, `replace` bonuses and additive bonuses of the same id are all ignored. If several bonuses of the same id carry both flags, the highest one is used. Eg: a base of 8 with +1, 3 (replace), 5 (overwrite) and 2 (overwrite + replace) ends at **2**.
 
 `overwrite` and `replace` are read for stat bonuses (`hp`, `armor`, `evasion`, the `pilot_*` ids, custom stats and so on), for `drone_*` and `deployable_*` stats, and for `sizes`. On `threat` only `replace` is read. Weapon `range` and `damage` bonuses are always added; the one exception is a `damage` bonus with both flags and `weapon_types: ["Improvised"]`, which replaces Improvised Attack damage.
 
